@@ -1,159 +1,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>zeein — 3D Interior & Gaming Room Design</title>
-<meta name="description" content="zeein designs 3D interior and gaming rooms: isometric and perspective renders, product shopping lists, and animated walkthroughs. Packages from $77.">
-<link rel="icon" href="images/zeein-mark.png">
-<meta property="og:title" content="zeein — 3D Interior & Gaming Room Design">
-<meta property="og:image" content="images/interior-04.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0f1012;--surface:#17181b;--line:#27292e;--text:#f2f3f6;--muted:#9a9ca6;--blue:#0066ff;--blue2:#0032ff}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--text);font-family:'Google Sans','Segoe UI',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:10;background:rgba(15,16,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
-.brand img{height:28px;width:auto}
-.links{display:flex;gap:24px;font-size:14.5px;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;transition:.2s;border:1px solid transparent}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(0,90,255,.75)}
-.btn.ghost{background:none;border-color:var(--line);color:var(--text)}
-.btn.ghost:hover{border-color:var(--blue);box-shadow:none}
-.eyebrow{color:var(--blue);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.hero{padding:80px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;margin:14px 0 18px}
-h1 em{font-style:normal;color:var(--blue)}
-.hero p{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-img{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,80,255,.55)}
-.hero-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.stats{display:flex;gap:34px;margin-top:34px;color:var(--muted);font-size:14px}
-.stats b{display:block;color:var(--text);font-size:24px}
-section{padding:72px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(26px,4vw,40px);margin:10px 0 8px}
-.sub{color:var(--muted);max-width:560px;margin-bottom:36px}
-.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;position:relative}
-.plan.pop{border-color:var(--blue);box-shadow:0 30px 70px -40px rgba(0,90,255,.7)}
-.badge{position:absolute;top:-12px;right:24px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
-.plan h3{font-size:22px}
-.price{font-size:46px;font-weight:700;line-height:1}
-.price span{font-size:15px;color:var(--muted);font-weight:400}
-.plan ul{list-style:none;padding:0;display:grid;gap:10px;flex:1;color:#d6d8df;font-size:15px}
-.plan li::before{content:"✓";color:var(--blue);font-weight:700;margin-right:10px}
-.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.gallery button{all:unset;cursor:zoom-in;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block;transition:.25s}
-.gallery button:hover,.gallery button:focus-visible{border-color:var(--blue);transform:translateY(-4px)}
-.gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.work{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.work figure{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.work img{display:block;width:100%;height:320px;object-fit:cover;object-position:center 40%}
-.work figcaption{padding:14px 18px;color:var(--muted);font-size:14px}
-.work b{display:block;color:var(--text);font-size:16px}
-.promo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.promo h3{font-size:22px}.promo p{color:var(--muted)}.promo a{color:var(--blue);font-weight:700}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a:hover{color:var(--blue)}
-#lb{position:fixed;inset:0;background:rgba(5,5,7,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
-#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:12px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.links{display:none}.hero{padding:48px 0}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zeein Inc. | Interior Store &mdash; 3D Room Gaming Concept</title>
+  <meta name="description" content="zeein Inc | store - 3d room interior design | Modern, Elegant, Luxurious, Futuristic, Rustic, Dark Office Gaming Concept | High Visualization." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://zeein.net/store/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="zeein Inc. | Interior Store &mdash; 3D Room Gaming Concept" />
+  <meta property="og:description" content="zeein Inc | store - 3d room interior design | Modern, Elegant, Luxurious, Futuristic, Rustic, Dark Office Gaming Concept | High Visualization." />
+  <meta property="og:url" content="https://zeein.net/store/" />
+  <meta property="og:site_name" content="zeein Inc." />
+  <meta property="og:image" content="https://zeein.net/store/assets/hero-kingregnum.webp" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0c0d11" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/zeein-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/zeein-logo.png" />
+
+  <!-- Google Fonts (Poppins, Roboto, Lora — matching /interior-design theme) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-<nav><div class="wrap">
-  <a href="#top" class="brand"><img src="images/zeein-mark.png" alt="">zeein</a>
-  <div class="links"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#logo">Logo Design</a><a href="#contact">Contact</a></div>
-  <a href="#services" class="btn">View Packages</a>
-</div></nav>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="eyebrow">3D Interior · Gaming Rooms</span>
-    <h1>Your dream room, <em>designed</em> before it's built.</h1>
-    <p>zeein creates 3D interior and gaming room designs with isometric and perspective renders, curated product lists, and animated walkthroughs.</p>
-    <div class="cta"><a href="#services" class="btn">See Packages</a><a href="#portfolio" class="btn ghost">View Portfolio</a></div>
-    <div class="stats"><div><b>3</b>packages</div><div><b>From $77</b>per room</div><div><b>3D</b>renders &amp; walkthroughs</div></div>
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="zeein Inc. Store Home">
+        <img class="brand-logo" src="./assets/zeein-logo.png" alt="zeein Inc. Gaming Room Design logo" width="40" height="40" />
+        <span class="brand-name">zeein<span> Store</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#plan">Plans</a>
+        <a class="nav-link" href="#catalog">Catalog</a>
+        <a class="nav-link" href="#custom">Custom</a>
+        <a class="nav-link" href="#story">Our Story</a>
+        <a class="nav-link" href="../interior-design/">Interior Design</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" id="navCtaBtn" href="#plan">
+          Build my Room!
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="navIconMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <svg id="navIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a class="mobile-link" href="#plan">Plans</a>
+    <a class="mobile-link" href="#catalog">Theme Catalog</a>
+    <a class="mobile-link" href="#custom">Custom Design</a>
+    <a class="mobile-link" href="#story">Our Story</a>
+    <a class="mobile-link" href="../interior-design/">Interior Design Page</a>
+    <a class="btn btn-primary" href="https://zeein.net/how-to-contact-us/#inquiry">
+      Build my Room!
+    </a>
   </div>
-  <div class="hero-img"><img src="images/interior-04.webp" alt="Isometric 3D render of a neon-lit gaming bedroom"></div>
-</div></header>
 
-<section id="services"><div class="wrap">
-  <span class="eyebrow">Services</span>
-  <h2>3D interior &amp; gaming room design.</h2>
-  <p class="sub">Choose the package that fits your room and budget. Every package starts with a short brief about your space and style.</p>
-  <div class="plans">
-    <div class="plan"><h3>Silver</h3><div class="price">$77</div>
-      <ul><li>2 isometric views</li><li>4 perspective views</li><li>Basic support</li><li>Design revisions</li></ul>
-      <a class="btn ghost" href="mailto:hello@zeein.net?subject=3D%20Interior%20-%20Silver%20package">Choose Silver</a></div>
-    <div class="plan pop"><span class="badge">Popular</span><h3>Diamond</h3><div class="price">$107</div>
-      <ul><li>4 isometric views</li><li>4 perspective views</li><li>Curated product shopping list</li><li>Expanded revision rounds</li></ul>
-      <a class="btn" href="mailto:hello@zeein.net?subject=3D%20Interior%20-%20Diamond%20package">Choose Diamond</a></div>
-    <div class="plan"><h3>Platinum</h3><div class="price">$157</div>
-      <ul><li>4 isometric views</li><li>6 perspective views</li><li>Curated product shopping list</li><li>Priority support</li><li>Full animated room walkthrough</li></ul>
-      <a class="btn ghost" href="mailto:hello@zeein.net?subject=3D%20Interior%20-%20Platinum%20package">Choose Platinum</a></div>
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-since">Welcome to our store front &mdash; please swipe down to explore more :))</p>
+          <h1 class="hero-title">Welcome to our Store Front.</h1>
+          <p class="hero-lead">
+            Design your Life, Plan your future. Browse curated 3D gaming room, streaming studio, modern office, and luxury interior concepts crafted by zeein Inc.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" id="heroBuildBtn" href="#plan">
+              Build my Room!
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" id="heroCatalogBtn" href="#catalog">
+              Explore 9 Themes
+            </a>
+          </div>
+
+          <div class="hero-meta" aria-label="Store highlights">
+            <div>
+              <p class="hero-stat-value">9 Themes</p>
+              <p class="hero-stat-label">Minimalist to Company Profiles</p>
+            </div>
+            <div>
+              <p class="hero-stat-value">$77 &ndash; $157</p>
+              <p class="hero-stat-label">Flexible per-project pricing</p>
+            </div>
+            <div>
+              <p class="hero-stat-value">4K Renders</p>
+              <p class="hero-stat-label">Isometric &amp; perspective views</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="./assets/hero-kingregnum.webp"
+              alt="Cozy home office and dual-setup gaming studio 3D render by zeein Inc."
+              width="1080"
+              height="1080"
+              data-lightbox-index="0"
+            />
+            <div class="hero-caption">
+              <span><strong>Featured:</strong> Cozy Dual-Desk Studio</span>
+              <span class="zoom-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6"></path>
+                  <path d="M8 11h6"></path>
+                </svg>
+                Click to inspect
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Choose Your Perfect Plan (#plan) -->
+    <section class="section section-gradient-down" id="plan">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Transparent Pricing</p>
+          <h2 class="section-title">Choose your perfect plan.</h2>
+          <p class="section-subtitle">
+            Ready to build your own amazing 3D Room Interior Design? First, let&rsquo;s choose what is the best fit for you.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Silver Plan -->
+          <article class="plan-card plan-silver reveal">
+            <span class="plan-badge">Starter</span>
+            <div class="plan-price-row">
+              <span class="plan-price">$77</span>
+              <span class="plan-unit">/ project</span>
+            </div>
+            <h3 class="plan-name">Silver</h3>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>2 Isometric Renders</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>4 Perspective Renders</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Professional Works</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>High 3D Visualization</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Silver Support</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Revisions</span>
+              </li>
+            </ul>
+            <a class="btn plan-btn btn-block" id="planSilverBtn" href="https://zeein.net/how-to-contact-us/#inquiry">
+              Get Started
+            </a>
+          </article>
+
+          <!-- Diamond Plan -->
+          <article class="plan-card plan-diamond reveal">
+            <span class="plan-badge">Popular</span>
+            <div class="plan-price-row">
+              <span class="plan-price">$107</span>
+              <span class="plan-unit">/ project</span>
+            </div>
+            <h3 class="plan-name">Diamond</h3>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>4 Isometric Renders</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>4 Perspective Renders</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Professional Works</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>High 3D Visualization</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Diamond Support</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Best Product List</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>More Revisions</span>
+              </li>
+            </ul>
+            <a class="btn plan-btn btn-block" id="planDiamondBtn" href="https://zeein.net/how-to-contact-us/#inquiry">
+              Get Started
+            </a>
+          </article>
+
+          <!-- Platinum Plan -->
+          <article class="plan-card plan-platinum reveal">
+            <span class="plan-badge">Complete</span>
+            <div class="plan-price-row">
+              <span class="plan-price">$157</span>
+              <span class="plan-unit">/ project</span>
+            </div>
+            <h3 class="plan-name">Platinum</h3>
+            <ul class="plan-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>4 Isometric Renders</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>6 Perspective Renders</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Professional Works</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>High 3D Visualization</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Platinum Support</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Best Product List</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>Walkthrough Animation</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span>More Revisions</span>
+              </li>
+            </ul>
+            <a class="btn plan-btn btn-block" id="planPlatinumBtn" href="https://zeein.net/how-to-contact-us/#inquiry">
+              Get Started
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Store Theme Catalog (#catalog) -->
+    <section class="section section-elevated" id="catalog">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">3D Room Collections</p>
+          <h2 class="section-title">Explore Design Themes.</h2>
+          <p class="section-subtitle">
+            Pick a style that matches your vibe, click any render to zoom in, then hit &ldquo;Plan it!&rdquo; to get started.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter themes by tier">
+          <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All Themes (9)</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="starter">Starter ($77&ndash;$97)</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="studio">Studio &amp; Pro ($107&ndash;$137)</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="flagship">Flagship ($147&ndash;$157)</button>
+        </div>
+
+        <p class="catalog-count" id="catalogCount">Showing 9 of 9 room themes</p>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- 1. Modern Minimalist ($77) -->
+          <article class="product-card reveal" data-tier="starter">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="2" aria-label="Zoom Modern Minimalist render 1">
+                <img src="./assets/cat-minimalist-1.webp" alt="Modern minimalist white cozy gaming bedroom 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="3" aria-label="Zoom Modern Minimalist render 2">
+                <img src="./assets/cat-minimalist-2.webp" alt="Minimalist RGB bedroom gaming setup 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Modern Minimalist.</h3>
+                <span class="product-price">$77</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>2 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Silver Support &bull; Revisions</span></li>
+              </ul>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 2. Girl Stations ($87) -->
+          <article class="product-card reveal" data-tier="starter">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="4" aria-label="Zoom Girl Stations render 1">
+                <img src="./assets/cat-girl-1.webp" alt="Cozy pink RGB gamer girl room 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="5" aria-label="Zoom Girl Stations render 2">
+                <img src="./assets/cat-girl-2.webp" alt="Pink streamer room minimalist isometric 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Girl Stations.</h3>
+                <span class="product-price pink">$87</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>2 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 3. Elegant ($97) -->
+          <article class="product-card reveal" data-tier="starter">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="6" aria-label="Zoom Elegant render 1">
+                <img src="./assets/cat-elegant-1.webp" alt="Elegant black gaming bedroom interior 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="7" aria-label="Zoom Elegant render 2">
+                <img src="./assets/cat-elegant-2.webp" alt="Minimalist elegant full RGB cozy gaming room 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Elegant.</h3>
+                <span class="product-price">$97</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>2 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Silver Support &bull; Revisions</span></li>
+              </ul>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 4. Modern Mono Theme ($107) -->
+          <article class="product-card reveal" data-tier="studio">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="8" aria-label="Zoom Modern Mono Theme render 1">
+                <img src="./assets/cat-mono-1.webp" alt="White monochrome elegant RGB gaming bedroom 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="9" aria-label="Zoom Modern Mono Theme render 2">
+                <img src="./assets/cat-mono-2.webp" alt="Minimalist royalty RGB bedroom gaming setup 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Modern Mono Theme.</h3>
+                <span class="product-price">$107</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 5. Luxurious ($117) -->
+          <article class="product-card reveal" data-tier="studio">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="10" aria-label="Zoom Luxurious render 1">
+                <img src="./assets/cat-luxurious-1.webp" alt="Modern minimalist luxury family living room 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="11" aria-label="Zoom Luxurious render 2">
+                <img src="./assets/cat-luxurious-2.webp" alt="Elegant gaming chill room with pod workstations 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Luxurious.</h3>
+                <span class="product-price">$117</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <div class="product-bonus">
+                <p class="product-meta-label">Bonus</p>
+                <ul>
+                  <li>Best Product List Recommendations</li>
+                </ul>
+              </div>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 6. Office Studio ($127) -->
+          <article class="product-card reveal" data-tier="studio">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="12" aria-label="Zoom Office Studio render 1">
+                <img src="./assets/cat-office-1.webp" alt="Aesthetic cyberpunk RGB office studio 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="13" aria-label="Zoom Office Studio render 2">
+                <img src="./assets/cat-office-2.webp" alt="Futuristic RGB gaming studio interior 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Office Studio.</h3>
+                <span class="product-price">$127</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <div class="product-bonus">
+                <p class="product-meta-label">Bonus</p>
+                <ul>
+                  <li>Best Product List Recommendations</li>
+                </ul>
+              </div>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 7. Futuristic Studio ($137) -->
+          <article class="product-card reveal" data-tier="studio">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="14" aria-label="Zoom Futuristic Studio render 1">
+                <img src="./assets/cat-futuristic-1.webp" alt="Futuristic streaming gaming room 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="15" aria-label="Zoom Futuristic Studio render 2">
+                <img src="./assets/cat-futuristic-2.webp" alt="Modern full RGB YouTuber gaming room 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Futuristic Studio.</h3>
+                <span class="product-price">$137</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>6 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <div class="product-bonus">
+                <p class="product-meta-label">Bonus</p>
+                <ul>
+                  <li>Best Product List Recommendations</li>
+                </ul>
+              </div>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 8. Big Luxurious Area ($147) -->
+          <article class="product-card reveal" data-tier="flagship">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="16" aria-label="Zoom Big Luxurious Area render 1">
+                <img src="./assets/cat-biglux-1.webp" alt="Modern full RGB minimalist isometric gaming room 3D render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="17" aria-label="Zoom Big Luxurious Area render 2">
+                <img src="./assets/cat-biglux-2.webp" alt="Luxurious modern gaming bedroom architecture 3D render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Big Luxurious Area.</h3>
+                <span class="product-price gold">$147</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>6 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <div class="product-bonus">
+                <p class="product-meta-label">Bonus</p>
+                <ul>
+                  <li>Best Product List Recommendations</li>
+                  <li>Room Walkthrough Animation</li>
+                </ul>
+              </div>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+
+          <!-- 9. Company Profiles ($157) -->
+          <article class="product-card reveal" data-tier="flagship">
+            <div class="product-gallery">
+              <button class="product-thumb-btn" type="button" data-lightbox-index="18" aria-label="Zoom Company Profiles render 1">
+                <img src="./assets/cat-company-1.webp" alt="3D tech gaming store showroom concept render" width="300" height="300" />
+              </button>
+              <button class="product-thumb-btn" type="button" data-lightbox-index="19" aria-label="Zoom Company Profiles render 2">
+                <img src="./assets/cat-company-2.webp" alt="3D modern coffee shop commercial interior render" width="300" height="300" />
+              </button>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <h3 class="product-title">Company Profiles.</h3>
+                <span class="product-price gold">$157</span>
+              </div>
+              <p class="product-meta-label">Design</p>
+              <p class="product-desc">High quality 3D design visualization. High precise works.</p>
+              <p class="product-meta-label">Services</p>
+              <ul class="product-services">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>4 4K Isometric Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>6 4K Perspective Cameras</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Professional Works &bull; High 3D Visualization</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Diamond Support &bull; Revisions</span></li>
+              </ul>
+              <div class="product-bonus">
+                <p class="product-meta-label">Bonus</p>
+                <ul>
+                  <li>Best Product List Recommendations</li>
+                  <li>Room Walkthrough Animation</li>
+                </ul>
+              </div>
+              <a class="btn btn-primary btn-block btn-sm product-cta" href="https://zeein.net/how-to-contact-us/#inquiry">Plan it!</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom by Yourself (#custom) -->
+    <section class="section" id="custom">
+      <div class="container split-grid">
+        <div class="reveal">
+          <p class="eyebrow">Tailored to your space</p>
+          <h2 class="section-title">Custom by Yourself.</h2>
+          <p class="split-body">
+            What is the best of our service? We are a rising company that always prioritizes our clients&rsquo; needs. We design your room for whatever you want to do in your space.
+          </p>
+
+          <div class="split-tags" aria-label="Room categories">
+            <span class="tag">YouTube Studio</span>
+            <span class="tag">Streamers</span>
+            <span class="tag">Lounge Area</span>
+            <span class="tag">Family Room</span>
+            <span class="tag">Chill Bedroom</span>
+          </div>
+
+          <a class="btn btn-primary" id="customGetStartedBtn" href="https://zeein.net/how-to-contact-us/#inquiry">
+            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="split-media reveal">
+          <figure class="media-card">
+            <img
+              src="./assets/custom-futuristic.webp"
+              alt="Futuristic PS5 and triple-monitor gaming streamer room 3D render by zeein Inc."
+              width="1080"
+              height="1080"
+              data-lightbox-index="1"
+            />
+            <figcaption class="media-caption-bar">
+              <div>
+                <p class="media-caption-title">Futuristic Streamer Suite</p>
+                <p class="media-caption-sub">Custom perspective 3D render &bull; Blender &amp; GIMP</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story (#story) -->
+    <section class="section section-elevated" id="story">
+      <div class="container split-grid reverse">
+        <div class="reveal">
+          <p class="eyebrow">Our Story.</p>
+          <h2 class="section-title">zeein Inc</h2>
+          <div class="story-paragraphs">
+            <p>This is a small story about us.</p>
+            <p>
+              We are a company focused on Interior Design and we are currently based in <strong>Southeast Asia</strong>. Our timezone is at <strong>GMT +7 Indochina time</strong>.
+            </p>
+            <p>
+              About our name, <strong>&ldquo;zeein&rdquo;</strong> is inspired by our childhood name&mdash;it was the day that our friends were looking for a game nickname. After some &ldquo;brain fight&rdquo;, we decided to name our growing company <strong>zeein</strong>.
+            </p>
+            <p>
+              About our company, we focus on Interior Design specifically with a <strong>&ldquo;Gaming Concept&rdquo;</strong>.
+            </p>
+            <p>We are always open for our beloved clients :))</p>
+          </div>
+
+          <div class="story-brand-row">
+            <img src="./assets/zeein-logo.png" alt="zeein Inc. official crown logo" width="64" height="64" />
+            <div>
+              <h4>zeein Inc. &mdash; Gaming Room Design</h4>
+              <p>3D Interior Visualization &bull; Est. 2020</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-media reveal">
+          <figure class="media-card">
+            <img
+              src="./assets/hero-kingregnum.webp"
+              alt="Dual-desk warm studio home office 3D render by zeein Inc."
+              width="1080"
+              height="1080"
+              data-lightbox-index="0"
+            />
+            <figcaption class="media-caption-bar">
+              <div>
+                <p class="media-caption-title">Cozy Dual-Desk Studio</p>
+                <p class="media-caption-sub">Warm amber LED &amp; acoustic wood paneling</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top" aria-label="Back to top">
+            <img class="brand-logo" src="./assets/zeein-logo.png" alt="zeein Inc. logo" width="40" height="40" />
+            <span class="brand-name">zeein<span> Store</span></span>
+          </a>
+          <p class="footer-brand-desc">
+            3D gaming room, streaming studio, modern office, and commercial interior design themes. Crafted with love from Southeast Asia (GMT +7).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#plan">Pricing Plans</a></li>
+            <li><a href="#catalog">Theme Catalog</a></li>
+            <li><a href="#custom">Custom Design</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="../interior-design/">Interior Design Page</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://zeein.net/how-to-contact-us/#inquiry">Project Inquiry Form</a></li>
+            <li><a href="https://www.instagram.com/zeein.3d/" target="_blank" rel="noopener noreferrer">Instagram (@zeein.3d)</a></li>
+            <li><a href="https://zeein.net/store/" rel="noopener noreferrer">zeein.net/store</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2020&ndash;2026 zeein Inc. All rights reserved.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="https://www.instagram.com/zeein.3d/" target="_blank" rel="noopener noreferrer" aria-label="Visit zeein.3d on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+            </svg>
+            @zeein.3d
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox Viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="3D Render Preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous render">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+    </button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="./assets/hero-kingregnum.webp" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxDesc"></span>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next render">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+    </button>
   </div>
-</div></section>
 
-<section id="portfolio"><div class="wrap">
-  <span class="eyebrow">Portfolio</span>
-  <h2>Rooms we've brought to life.</h2>
-  <p class="sub">A selection of 3D room designs: gaming setups, streamer studios, and bedrooms. Click any image to enlarge.</p>
-  <div class="gallery" id="gal">
-    <button><img loading="lazy" src="images/interior-01.webp" alt="Isometric purple gaming room with a corner desk and RGB lighting"></button>
-    <button><img loading="lazy" src="images/interior-02.webp" alt="Isometric futuristic streamer room with curved monitors"></button>
-    <button><img loading="lazy" src="images/interior-03.webp" alt="Isometric colorful streaming and gaming room"></button>
-    <button><img loading="lazy" src="images/interior-04.webp" alt="Isometric neon gaming bedroom with hexagon wall lights"></button>
-    <button><img loading="lazy" src="images/interior-05.webp" alt="Isometric minimalist gaming room with blue lighting"></button>
-    <button><img loading="lazy" src="images/interior-06.webp" alt="Perspective view of a purple and cyan streaming desk"></button>
-    <button><img loading="lazy" src="images/interior-07.webp" alt="Perspective view of a dark home office studio with big screen"></button>
-    <button><img loading="lazy" src="images/interior-08.webp" alt="Perspective view of a starry-ceiling gaming apartment room"></button>
-    <button><img loading="lazy" src="images/interior-09.webp" alt="Perspective view of a futuristic A-frame gaming room"></button>
-    <button><img loading="lazy" src="images/interior-10.webp" alt="Perspective view of a futuristic streamer room with orange accent lighting"></button>
-  </div>
-</div></section>
-
-<section id="logo"><div class="wrap">
-  <span class="eyebrow">Logo &amp; Brand Identity</span>
-  <h2>Logos that work in the real world.</h2>
-  <p class="sub">Brand identities applied to vehicles, booths, and packaging.</p>
-  <div class="work">
-    <figure><img loading="lazy" src="images/logo-work-1.jpg" alt="Clasp brand identity on a delivery van"><figcaption><b>Clasp</b>Logo design · Vehicle wrap</figcaption></figure>
-    <figure><img loading="lazy" src="images/logo-work-2.jpg" alt="Orbix brand identity on an exhibition booth"><figcaption><b>Orbix</b>Logo system · Exhibition booth</figcaption></figure>
-    <div class="promo"><span class="eyebrow">Logo Studio</span><h3>Need a logo for your brand?</h3><p>Four packages, from a fast custom logo to a complete brand guide.</p><a href="https://logo.zeein.net">See logo packages →</a></div>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <span class="eyebrow">Contact</span>
-  <h2>Tell us about your room.</h2>
-  <p class="sub">Send a short brief by email or DM. We usually reply within 24 hours.</p>
-  <div class="cta"><a class="btn" href="mailto:hello@zeein.net">hello@zeein.net</a><a class="btn ghost" href="https://www.instagram.com/zeein.logo" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://www.threads.com/@zeein.logo" target="_blank" rel="noopener">Threads</a><a class="btn ghost" href="https://web.facebook.com/profile.php?id=61593030737766" target="_blank" rel="noopener">Facebook</a></div>
-</div></section>
-
-<footer><div class="wrap"><span>© zeein — 3D interior &amp; visual identity</span><a href="https://logo.zeein.net">logo.zeein.net</a></div></footer>
-
-<div id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
-<script>
-(function(){
-  var lb=document.getElementById('lb'),im=lb.querySelector('img');
-  document.querySelectorAll('#gal button').forEach(function(b){
-    b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('on');});
-  });
-  function close(){lb.classList.remove('on');}
-  lb.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-})();
-</script>
+  <script src="./script.js"></script>
 </body>
 </html>

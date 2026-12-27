@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>zeein.3D — Gaming Concept & 3D Interior Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d0f1a;
+      font-family: 'Inter', sans-serif;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Custom Dark Neon Glass UI */
+    .pill-btn {
+      background: rgba(19, 22, 41, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(41, 171, 226, 0.3);
+      color: #f8fafc;
+      box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.55), 0 0 12px rgba(41, 171, 226, 0.12);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(28, 33, 60, 0.95);
+      border-color: rgba(41, 171, 226, 0.75);
+      box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.65), 0 0 16px rgba(41, 171, 226, 0.3);
+    }
+    .pill-btn:active {
+      transform: translateY(1px);
+    }
+    .accent-btn {
+      background: linear-gradient(135deg, #29ABE2 0%, #EC1E79 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 25px -4px rgba(236, 30, 121, 0.45), 0 0 16px rgba(41, 171, 226, 0.35);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+    }
+    .accent-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -4px rgba(236, 30, 121, 0.6), 0 0 22px rgba(41, 171, 226, 0.5);
+    }
+    .accent-btn:active {
+      transform: translateY(1px);
+    }
+    /* Custom Scrollbar inside modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(13, 15, 26, 0.6);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(41, 171, 226, 0.45);
+      border-radius: 999px;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .animate-pulse-soft {
+      animation: pulseRing 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="text-slate-100 bg-[#0d0f1a]">
+
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Loading / Welcome Splash Overlay -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0d0f1a]/95 backdrop-blur-md transition-opacity duration-500 p-4">
+    <div class="max-w-md w-full bg-[#131629] rounded-3xl p-7 sm:p-8 border border-cyan-500/30 shadow-[0_0_50px_rgba(41,171,226,0.2)] text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-wider uppercase mb-4">
+        <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+        RGB Gaming Room • 3D World
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
+        zeein<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#EC1E79]">.3D</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 font-medium mb-6">
+        Gaming Concept &amp; 3D Interior Designer.<br/>
+        Kendarai mobil buggy miniatur menjelajahi PC setup, kasur, TV lounge, dan rampa RGB!
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5 text-left text-xs bg-[#0d0f1a]/80 p-4 rounded-2xl border border-slate-800 mb-6">
+        <div class="flex items-center gap-2">
+          <kbd class="px-2 py-1 bg-[#1b203a] rounded-lg border border-cyan-500/30 font-bold text-cyan-300 shadow-sm">WASD / ↑↓←→</kbd>
+          <span class="text-slate-300">Setir Mobil</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <kbd class="px-2 py-1 bg-[#1b203a] rounded-lg border border-cyan-500/30 font-bold text-cyan-300 shadow-sm">SPACE</kbd>
+          <span class="text-slate-300">Lompat</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <kbd class="px-2 py-1 bg-[#1b203a] rounded-lg border border-pink-500/30 font-bold text-pink-300 shadow-sm">SHIFT</kbd>
+          <span class="text-slate-300">Turbo Boost</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <kbd class="px-2 py-1 bg-[#1b203a] rounded-lg border border-pink-500/30 font-bold text-pink-300 shadow-sm">H / R</kbd>
+          <span class="text-slate-300">Klakson / Reset</span>
+        </div>
+      </div>
+
+      <button id="start-btn" class="accent-btn w-full py-3.5 px-6 rounded-full font-display font-bold text-base sm:text-lg tracking-wide cursor-pointer flex items-center justify-center gap-2">
+        <span>Masuk Kamar Gaming 3D</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimalist Dark Neon HUD Overlay -->
+  <div id="hud-layer" class="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-6">
+    
+    <!-- Top Bar: Brand Identity + Radar + Menu Controls -->
+    <div class="flex items-start justify-between gap-3">
+      <!-- Brand Badge -->
+      <div class="pointer-events-auto flex items-center gap-3 bg-[#131629]/85 backdrop-blur-md px-4 py-2.5 rounded-full border border-cyan-500/30 shadow-lg">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#29ABE2] to-[#EC1E79] flex items-center justify-center text-white font-display font-bold text-sm shadow-inner">
+          Z3
+        </div>
+        <div>
+          <div class="font-display font-bold text-base sm:text-lg leading-none text-white">
+            zeein<span class="text-[#29ABE2]">.3D</span>
+          </div>
+          <div class="text-[11px] font-medium text-slate-400 hidden sm:block">
+            Gaming Concept &amp; 3D Interior
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Mini Radar + Audio + Reset + Menu -->
+      <div class="flex items-center gap-2 sm:gap-2.5 pointer-events-auto">
+        <!-- Mini Radar Canvas -->
+        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#131629]/90 backdrop-blur-md border border-cyan-500/35 shadow-[0_0_15px_rgba(41,171,226,0.2)] overflow-hidden flex items-center justify-center" title="Mini Radar Kamar Gaming">
+          <canvas id="radar-canvas" width="80" height="80" class="w-full h-full"></canvas>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound" class="pill-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-cyan-300 cursor-pointer" title="Toggle Audio">
+          <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 hidden text-pink-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+
+        <!-- Respawn / Unstuck Button -->
+        <button id="btn-respawn" class="pill-btn h-11 sm:h-12 px-3.5 sm:px-4 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-100 cursor-pointer" title="Respawn Mobil (R)">
+          <svg class="w-4 h-4 text-[#29ABE2]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden md:inline">Respawn</span>
+        </button>
+
+        <!-- Main Menu Button -->
+        <button id="btn-menu" class="pill-btn h-11 sm:h-12 px-4 sm:px-5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-bold text-white cursor-pointer">
+          <svg class="w-4 h-4 text-[#EC1E79]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center-Bottom Contextual Zone Prompt (Appears when driving into a zone) -->
+    <div id="zone-prompt" class="self-center pointer-events-auto transition-all duration-300 transform translate-y-4 opacity-0 pointer-events-none">
+      <button id="btn-interact" class="accent-btn animate-pulse-soft px-6 py-3 rounded-full font-display font-bold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+        <span id="zone-prompt-icon">✨</span>
+        <span id="zone-prompt-label">Buka Zona</span>
+        <kbd class="px-2 py-0.5 text-[11px] bg-black/30 rounded-full font-sans">ENTER</kbd>
+      </button>
+    </div>
+
+    <!-- Bottom Bar: Desktop Controls Hint + Mobile Touch Controls -->
+    <div class="flex items-end justify-between w-full">
+      
+      <!-- Mobile Virtual D-Pad (Left) -->
+      <div id="mobile-controls-left" class="pointer-events-auto md:hidden grid grid-cols-3 gap-1.5 w-36 h-36">
+        <div></div>
+        <button data-key="ArrowUp" class="touch-btn pill-btn rounded-2xl flex items-center justify-center active:bg-cyan-950">
+          <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+        </button>
+        <div></div>
+        <button data-key="ArrowLeft" class="touch-btn pill-btn rounded-2xl flex items-center justify-center active:bg-cyan-950">
+          <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button data-key="ArrowDown" class="touch-btn pill-btn rounded-2xl flex items-center justify-center active:bg-cyan-950">
+          <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <button data-key="ArrowRight" class="touch-btn pill-btn rounded-2xl flex items-center justify-center active:bg-cyan-950">
+          <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Desktop Subtle Control Pill -->
+      <div class="hidden md:flex items-center gap-4 bg-[#131629]/85 backdrop-blur-md px-4 py-2 rounded-full border border-slate-700/70 text-xs font-medium text-slate-300 shadow-lg">
+        <span><strong class="text-cyan-300">WASD / Arrows</strong> Drive</span>
+        <span class="text-slate-600">•</span>
+        <span><strong class="text-cyan-300">Space</strong> Jump</span>
+        <span class="text-slate-600">•</span>
+        <span><strong class="text-pink-400">Shift</strong> Boost</span>
+        <span class="text-slate-600">•</span>
+        <span><strong class="text-cyan-300">H</strong> Horn</span>
+        <span class="text-slate-600">•</span>
+        <span><strong class="text-cyan-300">Drag Mouse</strong> Orbit View</span>
+      </div>
+
+      <!-- Quick Zone Teleport Pills (Desktop) -->
+      <div class="hidden lg:flex items-center gap-1.5 pointer-events-auto">
+        <button onclick="teleportToZone('about')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-cyan-300 cursor-pointer">About</button>
+        <button onclick="teleportToZone('projects')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-pink-300 cursor-pointer">Projects</button>
+        <button onclick="teleportToZone('playground')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-300 cursor-pointer">Playground</button>
+        <button onclick="teleportToZone('contact')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-amber-300 cursor-pointer">Contact</button>
+      </div>
+
+      <!-- Mobile Action Buttons (Right: Jump, Boost, Horn) -->
+      <div id="mobile-controls-right" class="pointer-events-auto md:hidden flex flex-col gap-2 items-end">
+        <div class="flex gap-2">
+          <button id="touch-horn" class="pill-btn w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs text-cyan-300">
+            📢
+          </button>
+          <button data-key="Shift" class="touch-btn pill-btn px-4 h-12 rounded-full flex items-center justify-center font-bold text-xs text-pink-400">
+            BOOST
+          </button>
+        </div>
+        <button id="touch-jump" class="accent-btn px-5 h-12 rounded-full flex items-center justify-center font-display font-bold text-xs tracking-wider">
+          JUMP
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive Dark Neon Modal Overlay (For Zones & Menu) -->
+  <div id="modal-backdrop" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#06070d]/70 backdrop-blur-md p-4 transition-opacity">
+    <div id="modal-card" class="bg-[#131629] w-full max-w-2xl rounded-3xl border border-cyan-500/35 shadow-[0_0_50px_rgba(41,171,226,0.22)] overflow-hidden flex flex-col max-h-[86vh] transform transition-all">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 bg-[#191d36] border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#29ABE2] text-white">ZONE</span>
+          <h2 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-white">Modal Title</h2>
+        </div>
+        <button id="modal-close" class="w-9 h-9 rounded-full bg-[#0d0f1a] hover:bg-pink-500/20 border border-slate-700 hover:border-pink-500 flex items-center justify-center text-slate-200 font-bold transition-colors cursor-pointer" title="Tutup (ESC)">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-6 overflow-y-auto custom-scroll space-y-5 text-sm sm:text-base text-slate-300">
+        <!-- Dynamic content injected here -->
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * ZEEIN.3D — DARK RGB GAMING ROOM INTERACTIVE 3D PORTFOLIO
+     * Built with Three.js (r128) + Procedural Neon Textures + Web Audio API
+     * ============================================================================
+     */
+
+    // --------------------------------------------------------------------------
+    // 1. WEB AUDIO API SYNTHESIZER (Engine hum, Horn, Jump, Collision Boops)
+    // --------------------------------------------------------------------------
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.engineOsc = null;
+        this.engineGain = null;
+        this.initialized = false;
+      }
+
+      init() {
+        if (this.initialized) return;
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+          
+          this.engineOsc = this.ctx.createOscillator();
+          this.engineGain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+          
+          this.engineOsc.type = 'triangle';
+          this.engineOsc.frequency.value = 52;
+          filter.type = 'lowpass';
+          filter.frequency.value = 165;
+          this.engineGain.gain.value = 0.0;
+
+          this.engineOsc.connect(filter);
+          filter.connect(this.engineGain);
+          this.engineGain.connect(this.ctx.destination);
+          this.engineOsc.start();
+          this.initialized = true;
+        } catch (e) {
+          console.warn('Web Audio API not supported:', e);
+        }
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (!this.enabled && this.engineGain && this.ctx) {
+          this.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+        }
+        return this.enabled;
+      }
+
+      updateEngine(speedRatio, isBoosting) {
+        if (!this.initialized || !this.enabled || !this.ctx) return;
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+
+        const targetFreq = 48 + speedRatio * 70 + (isBoosting ? 30 : 0);
+        const targetGain = Math.min(0.06, 0.012 + speedRatio * 0.038);
+        this.engineOsc.frequency.setTargetAtTime(targetFreq, this.ctx.currentTime, 0.08);
+        this.engineGain.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.08);
+      }
+
+      playHorn() {
+        if (!this.initialized) this.init();
+        if (!this.enabled || !this.ctx) return;
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+
+        const now = this.ctx.currentTime;
+        [0, 0.14].forEach((offset, idx) => {
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc1.type = 'sawtooth';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(idx === 0 ? 440 : 493.88, now + offset);
+          osc2.frequency.setValueAtTime(idx === 0 ? 554.37 : 622.25, now + offset);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 1400;
+
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc1.start(now + offset);
+          osc2.start(now + offset);
+          osc1.stop(now + offset + 0.12);
+          osc2.stop(now + offset + 0.12);
+        });
+      }
+
+      playJump() {
+        if (!this.initialized || !this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(430, now + 0.18);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.21);
+      }
+
+      playBump(intensity = 0.5) {
+        if (!this.initialized || !this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        const freq = 115 + Math.random() * 65;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(45, now + 0.12);
+        const vol = Math.min(0.1, Math.max(0.015, intensity * 0.08));
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      }
+
+      playZoneChime() {
+        if (!this.initialized || !this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.05);
+          gain.gain.setValueAtTime(0.045, now + i * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.24);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.05);
+          osc.stop(now + i * 0.05 + 0.25);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // --------------------------------------------------------------------------
+    // 2. PORTFOLIO CONTENT & INTERACTIVE ZONES DATA (DARK NEON + UPDATED CONTACTS)
+    // --------------------------------------------------------------------------
+    const ZONES = [
+      {
+        id: 'about',
+        label: 'ABOUT',
+        subtitle: 'PC Setup & Profil zeein.3D',
+        icon: '🖥️',
+        color: '#29ABE2',
+        x: -11.5,
+        z: -10.5,
+        radius: 4.2,
+        badge: 'ABOUT ZEEIN.3D',
+        title: 'Tentang Zeein (zeein.3D)',
+        content: `
+          <div class="flex flex-col sm:flex-row gap-4 items-center bg-[#0d0f1a] p-4 rounded-2xl border border-cyan-500/30">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#29ABE2] to-[#EC1E79] flex items-center justify-center text-white font-display font-bold text-2xl shrink-0 shadow-[0_0_20px_rgba(41,171,226,0.4)]">
+              Z3
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Gaming Concept Interior Designer &amp; 3D Artist</h3>
+              <p class="text-xs sm:text-sm text-cyan-300">Berkarya di dunia visualisasi ruang gaming isometrik &amp; modern sejak 2020.</p>
+            </div>
+          </div>
+          <p class="leading-relaxed text-slate-300">
+            Halo! Saya <strong>Zeein (zeein.3D)</strong>. Saya membantu gamer, streamer, YouTuber, dan pemilik rumah mewujudkan <strong>desain interior kamar gaming impian</strong> dalam bentuk render 3D isometrik maupun perspektif fotorealistik sebelum renovasi dilakukan.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#191d36] border border-slate-700/80">
+              <div class="text-[#29ABE2] font-display font-bold text-lg">Sejak 2020</div>
+              <div class="text-xs text-slate-400 font-medium mt-0.5">Ratusan konsep kamar gaming &amp; streaming studio</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#191d36] border border-slate-700/80">
+              <div class="text-[#EC1E79] font-display font-bold text-lg">Blender &amp; SketchUp</div>
+              <div class="text-xs text-slate-400 font-medium mt-0.5">3D Modeling, RGB Lighting &amp; ArchViz Workflow</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#191d36] border border-slate-700/80">
+              <div class="text-amber-400 font-display font-bold text-lg">Custom Concept</div>
+              <div class="text-xs text-slate-400 font-medium mt-0.5">Layout ergonomis, akustik &amp; manajemen kabel rapi</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'projects',
+        label: 'PROJECTS',
+        subtitle: 'TV Wall & Paket Desain 3D',
+        icon: '🎮',
+        color: '#EC1E79',
+        x: 12.5,
+        z: -10.5,
+        radius: 4.2,
+        badge: 'PORTFOLIO & PACKAGES',
+        title: 'Karya & Paket Desain 3D Gaming Room',
+        content: `
+          <p class="text-sm text-slate-300">Pilih paket visualisasi 3D untuk kamar gaming atau studio streaming Anda, atau jelajahi galeri karya di <strong class="text-cyan-300">zeein.net</strong>:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-[#191d36] border border-cyan-500/35 overflow-hidden flex flex-col">
+              <div class="h-24 bg-gradient-to-r from-[#29ABE2]/30 to-indigo-900/60 p-4 flex flex-col justify-between border-b border-cyan-500/20">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-bold text-cyan-300">DIAMOND PACKAGE</span>
+                  <span class="font-display font-bold text-xl text-white">$107</span>
+                </div>
+                <span class="font-display font-bold text-white text-base">3D Isometric &amp; Perspective Concept</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2 text-xs text-slate-300">
+                <p>• Desain tata letak furnitur, meja PC, pencahayaan RGB &amp; dekorasi dinding sesuai ukuran kamar Anda.</p>
+                <p>• High-resolution 3D renders dari berbagai sudut pandang utama.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#191d36] border border-pink-500/45 overflow-hidden flex flex-col shadow-[0_0_25px_rgba(236,30,121,0.15)]">
+              <div class="h-24 bg-gradient-to-r from-[#EC1E79]/35 to-purple-900/60 p-4 flex flex-col justify-between border-b border-pink-500/25">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-pink-500/25 border border-pink-400/40 text-[11px] font-bold text-pink-300">PLATINUM PACKAGE</span>
+                  <span class="font-display font-bold text-xl text-white">$157</span>
+                </div>
+                <span class="font-display font-bold text-white text-base">Full Room Makeover + 12 Renders</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-2 text-xs text-slate-300">
+                <p>• <strong>12 Perspective &amp; Isometric Renders</strong> detail tinggi siang &amp; malam (RGB mode).</p>
+                <p>• <strong>Unlimited Revisions</strong> hingga konsep kamar gaming impian Anda 100% sesuai.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#0d0f1a] border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <div class="font-display font-bold text-white text-sm">Lihat Katalog &amp; Galeri Lengkap</div>
+              <div class="text-xs text-slate-400">Ratusan referensi desain kamar streaming, setup minimalis &amp; isometric room.</div>
+            </div>
+            <a href="https://zeein.net" target="_blank" rel="noopener noreferrer" class="accent-btn px-5 py-2.5 rounded-full font-display font-bold text-xs shrink-0">
+              Buka zeein.net ↗
+            </a>
+          </div>
+        `
+      },
+      {
+        id: 'playground',
+        label: 'PLAYGROUND',
+        subtitle: 'Karpet Tengah & Rampa RGB',
+        icon: '🎳',
+        color: '#10b981',
+        x: -11.5,
+        z: 12.5,
+        radius: 4.2,
+        badge: 'RGB PHYSICS ARENA',
+        title: 'Area Playground Karpet & Rampa',
+        content: `
+          <div class="bg-emerald-950/50 border border-emerald-500/35 rounded-2xl p-4 flex items-start gap-3">
+            <span class="text-2xl">🏎️⚡</span>
+            <div>
+              <h4 class="font-display font-bold text-emerald-300">Stunt &amp; Bowling di Tengah Kamar Gaming!</h4>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Tabrak tumpukan kubus neon dan 10 pin bowling menyala di atas karpet kamar, atau gunakan <strong>Turbo Boost (SHIFT)</strong> + <strong>Lompat (SPACE)</strong> di rampa RGB!
+              </p>
+            </div>
+          </div>
+          <button onclick="resetDynamicObjects(); closeModal();" class="accent-btn w-full py-3 rounded-full font-display font-bold text-sm cursor-pointer">
+            Susun Ulang Balok &amp; Bowling Pin
+          </button>
+        `
+      },
+      {
+        id: 'contact',
+        label: 'CONTACT',
+        subtitle: 'Kasur Lounge • WhatsApp & Inquiry',
+        icon: '💬',
+        color: '#f59e0b',
+        x: 12.5,
+        z: 12.5,
+        radius: 4.2,
+        badge: 'DIRECT CONTACT & INQUIRY',
+        title: 'Hubungi zeein.3D Sekarang',
+        content: `
+          <p class="text-sm text-slate-300">
+            Siap merancang kamar gaming atau ruang kerja impian Anda? Klik langsung salah satu opsi kontak resmi di bawah ini:
+          </p>
+          <div class="space-y-3">
+            <a href="https://wa.me/6288226439743" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-[#191d36] hover:bg-emerald-950/60 border border-emerald-500/40 hover:border-emerald-400 transition-all group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-display font-bold text-xl">📱</div>
+                <div>
+                  <div class="font-display font-bold text-white group-hover:text-emerald-300 text-base">Chat via WhatsApp</div>
+                  <div class="text-xs text-slate-400">wa.me/6288226439743 — Fast Response Konsultasi Desain</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-emerald-500 text-slate-950 group-hover:bg-emerald-400 transition-colors shrink-0">Chat WA ↗</span>
+            </a>
+
+            <a href="https://zeein.net/how-to-contact-us/#inquiry" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-[#191d36] hover:bg-cyan-950/60 border border-cyan-500/40 hover:border-cyan-400 transition-all group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center font-display font-bold text-xl">📝</div>
+                <div>
+                  <div class="font-display font-bold text-white group-hover:text-cyan-300 text-base">Project Inquiry Form</div>
+                  <div class="text-xs text-slate-400">zeein.net/how-to-contact-us/#inquiry — Kirim Detail &amp; Ukuran Ruangan</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-3.5 py-2 rounded-full bg-[#29ABE2] text-slate-950 group-hover:bg-cyan-300 transition-colors shrink-0">Isi Form ↗</span>
+            </a>
+
+            <a href="https://zeein.net" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#0d0f1a] hover:bg-[#191d36] border border-slate-800 hover:border-pink-500/40 transition-all group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center font-display font-bold text-base">🌐</div>
+                <div>
+                  <div class="font-display font-bold text-slate-200 group-hover:text-pink-300 text-sm">Official Website — zeein.net</div>
+                  <div class="text-[11px] text-slate-400">Instagram @topdailysetups • Portofolio &amp; Pricelist</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-slate-400 group-hover:text-pink-300">Kunjungi →</span>
+            </a>
+          </div>
+        `
+      }
+    ];
+
+    // --------------------------------------------------------------------------
+    // 3. THREE.JS SCENE, DARK GAMING ROOM LIGHTING & PROCEDURAL TEXTURES
+    // --------------------------------------------------------------------------
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    const bgColor = new THREE.Color('#0d0f1a');
+    scene.background = bgColor;
+    scene.fog = new THREE.FogExp2('#0d0f1a', 0.011);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 220);
+    camera.position.set(0, 16, 22);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    // Atmospheric Dark Room + RGB Accent Lights
+    const hemiLight = new THREE.HemisphereLight('#3b4880', '#14111f', 0.75);
+    hemiLight.position.set(0, 35, 0);
+    scene.add(hemiLight);
+
+    const mainKeyLight = new THREE.DirectionalLight('#c7d8ff', 0.85);
+    mainKeyLight.position.set(18, 34, 22);
+    mainKeyLight.castShadow = true;
+    mainKeyLight.shadow.mapSize.width = 2048;
+    mainKeyLight.shadow.mapSize.height = 2048;
+    mainKeyLight.shadow.camera.near = 5;
+    mainKeyLight.shadow.camera.far = 100;
+    const d = 34;
+    mainKeyLight.shadow.camera.left = -d;
+    mainKeyLight.shadow.camera.right = d;
+    mainKeyLight.shadow.camera.top = d;
+    mainKeyLight.shadow.camera.bottom = -d;
+    mainKeyLight.shadow.bias = -0.0005;
+    scene.add(mainKeyLight);
+
+    // RGB Point Lights around the Gaming Room
+    const cyanDeskLight = new THREE.PointLight('#29ABE2', 1.8, 34);
+    cyanDeskLight.position.set(-14, 7, -15);
+    scene.add(cyanDeskLight);
+
+    const magentaWallLight = new THREE.PointLight('#EC1E79', 1.7, 34);
+    magentaWallLight.position.set(14, 7, -15);
+    scene.add(magentaWallLight);
+
+    const warmBedLampLight = new THREE.PointLight('#f59e0b', 1.3, 28);
+    warmBedLampLight.position.set(16, 5, 14);
+    scene.add(warmBedLampLight);
+
+    // Helper: Create Dark Neon Signboard Canvas Texture
+    function createSignTexture(title, subtitle, accentHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      // Deep dark slate background
+      ctx.fillStyle = '#131629';
+      ctx.beginPath();
+      ctx.roundRect(12, 12, 488, 232, 34);
+      ctx.fill();
+
+      // Glowing Neon Border
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = accentHex;
+      ctx.stroke();
+
+      // Top neon pill
+      ctx.fillStyle = accentHex;
+      ctx.beginPath();
+      ctx.roundRect(156, 36, 200, 12, 6);
+      ctx.fill();
+
+      // Main Title
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 62px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(title, 256, 124);
+
+      // Subtitle
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 25px "Inter", sans-serif';
+      ctx.fillText(subtitle, 256, 186);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    // Create Dark Walnut Wood Plank Texture for the Gaming Room & Desk Surface
+    function createDarkWoodTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#241b18';
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Wood planks
+      const plankH = 64;
+      for (let y = 0; y < 512; y += plankH) {
+        ctx.fillStyle = (y / plankH) % 2 === 0 ? '#291f1b' : '#211815';
+        ctx.fillRect(0, y, 512, plankH - 2);
+
+        // Subtle grain lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, y + 20);
+        ctx.lineTo(512, y + 24);
+        ctx.stroke();
+
+        // Plank seam
+        ctx.fillStyle = '#140e0c';
+        ctx.fillRect(0, y + plankH - 2, 512, 2);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(14, 14);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    // Main Room / Giant Desk Floor Surface
+    const groundGeo = new THREE.PlaneGeometry(140, 140);
+    const groundMat = new THREE.MeshStandardMaterial({
+      map: createDarkWoodTexture(),
+      roughness: 0.65,
+      metalness: 0.12
+    });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // --------------------------------------------------------------------------
+    // 4. ISOMETRIC GAMING ROOM ARCHITECTURE & FURNITURE (LOW-POLY)
+    // --------------------------------------------------------------------------
+    const staticColliders = []; // { x, z, radius }
+
+    // A) Low-profile Isometric Corner Walls (Back-Left & Back-Right so camera never gets blocked)
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#1b1f36', roughness: 0.75 });
+    const wallTrimMat = new THREE.MeshBasicMaterial({ color: '#29ABE2' });
+
+    // North Wall (Z = -26)
+    const northWall = new THREE.Mesh(new THREE.BoxGeometry(54, 9.5, 0.8), wallMat);
+    northWall.position.set(0, 4.75, -26);
+    northWall.receiveShadow = true;
+    scene.add(northWall);
+
+    const northNeonTrim = new THREE.Mesh(new THREE.BoxGeometry(54, 0.18, 0.9), wallTrimMat);
+    northNeonTrim.position.set(0, 0.15, -25.9);
+    scene.add(northNeonTrim);
+
+    // West Wall (X = -26)
+    const westWall = new THREE.Mesh(new THREE.BoxGeometry(0.8, 9.5, 54), wallMat);
+    westWall.position.set(-26, 4.75, 0);
+    westWall.receiveShadow = true;
+    scene.add(westWall);
+
+    const westNeonTrim = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.18, 54), new THREE.MeshBasicMaterial({ color: '#EC1E79' }));
+    westNeonTrim.position.set(-25.9, 0.15, 0);
+    scene.add(westNeonTrim);
+
+    // B) Glowing Nanoleaf Triangle Panels on the North-West Wall (Inspired by reference)
+    function createNanoleafCluster(x, y, z) {
+      const cluster = new THREE.Group();
+      cluster.position.set(x, y, z);
+      const colors = ['#29ABE2', '#EC1E79', '#facc15', '#38bdf8', '#f43f5e'];
+      const offsets = [
+        [0, 0, 0], [1.1, 0.6, 0], [-1.1, 0.6, 0], [0, 1.3, 0],
+        [1.1, 1.9, 0], [2.2, 1.2, 0], [-1.1, -0.7, 0]
+      ];
+      offsets.forEach(([ox, oy, oz], idx) => {
+        const tri = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.75, 0.75, 0.12, 3),
+          new THREE.MeshBasicMaterial({ color: colors[idx % colors.length] })
+        );
+        tri.rotation.x = Math.PI / 2;
+        if (idx % 2 === 1) tri.rotation.z = Math.PI;
+        tri.position.set(ox, oy, oz);
+        cluster.add(tri);
+      });
+      scene.add(cluster);
+    }
+    createNanoleafCluster(-16, 5.8, -25.4);
+    createNanoleafCluster(-6, 6.2, -25.4);
+
+    // C) Giant Computer Desk + Dual Curved Monitor + White RGB PC Case + Gaming Chair (North-West Corner)
+    function buildGiantPCSetup() {
+      const setup = new THREE.Group();
+      setup.position.set(-15.5, 0, -19.5);
+
+      // L-Shaped Wooden Desk Surface
+      const deskWoodMat = new THREE.MeshStandardMaterial({ color: '#4a3224', roughness: 0.55 });
+      const mainDesk = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.4, 4.4), deskWoodMat);
+      mainDesk.position.set(0, 3.2, 0);
+      mainDesk.castShadow = true;
+      mainDesk.receiveShadow = true;
+      setup.add(mainDesk);
+
+      // White Drawer Unit (Alex Drawer style on Left)
+      const drawerMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.4 });
+      const leftDrawer = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 4.0), drawerMat);
+      leftDrawer.position.set(-4.3, 1.5, 0);
+      leftDrawer.castShadow = true;
+      setup.add(leftDrawer);
+
+      // Right Metal Legs
+      [[4.8, -1.6], [4.8, 1.6]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.14, 3.0, 8),
+          new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.7, roughness: 0.3 })
+        );
+        leg.position.set(lx, 1.5, lz);
+        setup.add(leg);
+      });
+
+      // Back RGB Strip Glow behind Desk
+      const deskGlow = new THREE.Mesh(
+        new THREE.BoxGeometry(11.2, 0.2, 0.15),
+        new THREE.MeshBasicMaterial({ color: '#29ABE2' })
+      );
+      deskGlow.position.set(0, 3.2, -2.18);
+      setup.add(deskGlow);
+
+      // Dual Monitors with Neon Wallpaper Screen
+      [-1.6, 1.1].forEach((mx, i) => {
+        const monGroup = new THREE.Group();
+        monGroup.position.set(mx, 4.8, -0.8);
+        monGroup.rotation.y = i === 0 ? 0.14 : -0.14;
+
+        const frame = new THREE.Mesh(
+          new THREE.BoxGeometry(2.6, 1.5, 0.16),
+          new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.3 })
+        );
+        frame.castShadow = true;
+        monGroup.add(frame);
+
+        const screen = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.42, 1.34),
+          new THREE.MeshBasicMaterial({ color: i === 0 ? '#f97316' : '#EC1E79' })
+        );
+        screen.position.z = 0.09;
+        monGroup.add(screen);
+
+        const stand = new THREE.Mesh(
+          new THREE.BoxGeometry(0.28, 1.4, 0.24),
+          new THREE.MeshStandardMaterial({ color: '#1e293b' })
+        );
+        stand.position.set(0, -0.7, -0.12);
+        monGroup.add(stand);
+
+        setup.add(monGroup);
+      });
+
+      // White Tempered Glass PC Tower with RGB Fans on Right Side of Desk
+      const pcTower = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 2.3, 2.4),
+        new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.25 })
+      );
+      pcTower.position.set(4.1, 4.55, -0.3);
+      pcTower.castShadow = true;
+      setup.add(pcTower);
+
+      // Glowing RGB Fans inside PC
+      [3.9, 4.55, 5.2].forEach((fy, idx) => {
+        const fan = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.26, 0.26, 0.08, 12),
+          new THREE.MeshBasicMaterial({ color: idx === 1 ? '#EC1E79' : '#29ABE2' })
+        );
+        fan.rotation.z = Math.PI / 2;
+        fan.position.set(3.34, fy, 0.35);
+        setup.add(fan);
+      });
+
+      // Giant Deskmat + Mechanical Keyboard + Mouse
+      const deskMat = new THREE.Mesh(
+        new THREE.BoxGeometry(4.4, 0.05, 1.6),
+        new THREE.MeshStandardMaterial({ color: '#1e1b4b', roughness: 0.8 })
+      );
+      deskMat.position.set(-0.3, 3.42, 0.85);
+      setup.add(deskMat);
+
+      const keyboard = new THREE.Mesh(
+        new THREE.BoxGeometry(1.8, 0.12, 0.65),
+        new THREE.MeshStandardMaterial({ color: '#0f172a' })
+      );
+      keyboard.position.set(-0.5, 3.48, 0.85);
+      setup.add(keyboard);
+
+      const kbGlow = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.72, 0.56),
+        new THREE.MeshBasicMaterial({ color: '#29ABE2' })
+      );
+      kbGlow.rotation.x = -Math.PI / 2;
+      kbGlow.position.set(-0.5, 3.55, 0.85);
+      setup.add(kbGlow);
+
+      // Ergonomic Gaming Chair in front of Desk
+      const chair = new THREE.Group();
+      chair.position.set(-0.3, 0, 3.6);
+      chair.rotation.y = Math.PI - 0.25;
+
+      const seat = new THREE.Mesh(
+        new THREE.BoxGeometry(2.1, 0.4, 2.0),
+        new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.6 })
+      );
+      seat.position.y = 1.8;
+      seat.castShadow = true;
+      chair.add(seat);
+
+      const backrest = new THREE.Mesh(
+        new THREE.BoxGeometry(1.9, 3.1, 0.42),
+        new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.55 })
+      );
+      backrest.position.set(0, 3.4, -0.8);
+      backrest.rotation.x = -0.12;
+      backrest.castShadow = true;
+      chair.add(backrest);
+
+      const chairAccent = new THREE.Mesh(
+        new THREE.BoxGeometry(1.96, 2.8, 0.12),
+        new THREE.MeshBasicMaterial({ color: '#EC1E79' })
+      );
+      chairAccent.position.set(0, 3.4, -0.82);
+      chairAccent.rotation.x = -0.12;
+      chair.add(chairAccent);
+
+      const basePole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 1.6, 10),
+        new THREE.MeshStandardMaterial({ color: '#334155' })
+      );
+      basePole.position.y = 0.8;
+      chair.add(basePole);
+
+      setup.add(chair);
+      scene.add(setup);
+
+      // Register collision boxes for desk & chair so car bounces realistically
+      staticColliders.push({ x: -15.5, z: -19.5, radius: 3.4 });
+      staticColliders.push({ x: -19.5, z: -19.5, radius: 2.6 });
+      staticColliders.push({ x: -11.5, z: -19.5, radius: 2.6 });
+      staticColliders.push({ x: -15.8, z: -15.9, radius: 1.5 });
+    }
+    buildGiantPCSetup();
+
+    // D) Giant Wall-Mounted TV with Vertical Wood Slats & Blue Neon Strips (North-East Wall)
+    function buildTVWallFeature() {
+      const tvGroup = new THREE.Group();
+      tvGroup.position.set(12.5, 0, -23.8);
+
+      // Vertical Wood Acoustic Slats + Blue Neon Bars
+      for (let i = -5; i <= 5; i++) {
+        const slat = new THREE.Mesh(
+          new THREE.BoxGeometry(0.45, 8.6, 0.35),
+          new THREE.MeshStandardMaterial({ color: '#5c3d2e', roughness: 0.7 })
+        );
+        slat.position.set(i * 1.1, 4.3, -1.5);
+        tvGroup.add(slat);
+
+        if (i % 2 === 0) {
+          const neonBar = new THREE.Mesh(
+            new THREE.BoxGeometry(0.12, 8.4, 0.4),
+            new THREE.MeshBasicMaterial({ color: '#29ABE2' })
+          );
+          neonBar.position.set(i * 1.1 + 0.55, 4.3, -1.48);
+          tvGroup.add(neonBar);
+        }
+      }
+
+      // Giant Widescreen TV
+      const tvFrame = new THREE.Mesh(
+        new THREE.BoxGeometry(9.2, 4.8, 0.3),
+        new THREE.MeshStandardMaterial({ color: '#090d16', roughness: 0.2 })
+      );
+      tvFrame.position.set(0, 5.4, -1.0);
+      tvFrame.castShadow = true;
+      tvGroup.add(tvFrame);
+
+      const tvScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(8.8, 4.4),
+        new THREE.MeshBasicMaterial({ color: '#1e1b4b' })
+      );
+      tvScreen.position.set(0, 5.4, -0.84);
+      tvGroup.add(tvScreen);
+
+      // Cyberpunk neon bars on TV screen
+      const tvArt1 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.6), new THREE.MeshBasicMaterial({ color: '#EC1E79' }));
+      tvArt1.position.set(-2.2, 5.4, -0.83);
+      tvGroup.add(tvArt1);
+
+      const tvArt2 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.6), new THREE.MeshBasicMaterial({ color: '#29ABE2' }));
+      tvArt2.position.set(2.2, 5.4, -0.83);
+      tvGroup.add(tvArt2);
+
+      // Floating Media Console Shelf below TV
+      const consoleShelf = new THREE.Mesh(
+        new THREE.BoxGeometry(8.4, 1.2, 1.8),
+        new THREE.MeshStandardMaterial({ color: '#3b281e', roughness: 0.6 })
+      );
+      consoleShelf.position.set(0, 1.4, -0.8);
+      consoleShelf.castShadow = true;
+      tvGroup.add(consoleShelf);
+
+      scene.add(tvGroup);
+      staticColliders.push({ x: 12.5, z: -24.5, radius: 3.6 });
+    }
+    buildTVWallFeature();
+
+    // E) Modern Dark Gaming Bed / Kasur Area (South-East Corner — Contact Zone)
+    function buildGamingBed() {
+      const bed = new THREE.Group();
+      bed.position.set(19.5, 0, 18.5);
+      bed.rotation.y = -Math.PI / 2;
+
+      // Dark Wood Bed Frame
+      const frame = new THREE.Mesh(
+        new THREE.BoxGeometry(7.2, 1.1, 9.6),
+        new THREE.MeshStandardMaterial({ color: '#1e1b2e', roughness: 0.7 })
+      );
+      frame.position.y = 0.55;
+      frame.castShadow = true;
+      frame.receiveShadow = true;
+      bed.add(frame);
+
+      // LED Underglow Strip around Bed
+      const underGlow = new THREE.Mesh(
+        new THREE.BoxGeometry(7.3, 0.14, 9.7),
+        new THREE.MeshBasicMaterial({ color: '#f59e0b' })
+      );
+      underGlow.position.y = 0.15;
+      bed.add(underGlow);
+
+      // Thick Plush Mattress
+      const mattress = new THREE.Mesh(
+        new THREE.BoxGeometry(6.6, 0.9, 9.0),
+        new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.85 })
+      );
+      mattress.position.y = 1.45;
+      mattress.castShadow = true;
+      bed.add(mattress);
+
+      // Cozy Dark Navy/Purple Duvet Blanket
+      const blanket = new THREE.Mesh(
+        new THREE.BoxGeometry(6.8, 0.96, 6.2),
+        new THREE.MeshStandardMaterial({ color: '#2e2559', roughness: 0.8 })
+      );
+      blanket.position.set(0, 1.48, 1.45);
+      blanket.castShadow = true;
+      bed.add(blanket);
+
+      // Headboard
+      const headboard = new THREE.Mesh(
+        new THREE.BoxGeometry(7.4, 3.6, 0.55),
+        new THREE.MeshStandardMaterial({ color: '#161324', roughness: 0.65 })
+      );
+      headboard.position.set(0, 1.8, -4.6);
+      headboard.castShadow = true;
+      bed.add(headboard);
+
+      // 2 Plush Pillows with RGB Accent Piping
+      [-1.7, 1.7].forEach((px, i) => {
+        const pillow = new THREE.Mesh(
+          new THREE.BoxGeometry(2.4, 0.55, 1.4),
+          new THREE.MeshStandardMaterial({ color: i === 0 ? '#29ABE2' : '#EC1E79', roughness: 0.75 })
+        );
+        pillow.position.set(px, 2.05, -3.3);
+        pillow.rotation.x = 0.2;
+        pillow.castShadow = true;
+        bed.add(pillow);
+      });
+
+      // Bedside Nightstand + Warm Glowing Lamp
+      const nightstand = new THREE.Mesh(
+        new THREE.BoxGeometry(2.0, 1.8, 2.0),
+        new THREE.MeshStandardMaterial({ color: '#27223b', roughness: 0.6 })
+      );
+      nightstand.position.set(4.9, 0.9, -3.6);
+      nightstand.castShadow = true;
+      bed.add(nightstand);
+
+      const lampOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 16, 16),
+        new THREE.MeshBasicMaterial({ color: '#fbbf24' })
+      );
+      lampOrb.position.set(4.9, 2.35, -3.6);
+      bed.add(lampOrb);
+
+      scene.add(bed);
+      staticColliders.push({ x: 19.5, z: 18.5, radius: 4.5 });
+      staticColliders.push({ x: 22.8, z: 13.8, radius: 1.4 });
+    }
+    buildGamingBed();
+
+    // F) Textured Grey Area Rug & Lounge Pouf in Playground Center
+    const centerRug = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 14),
+      new THREE.MeshStandardMaterial({
+        color: '#282c42',
+        roughness: 0.95
+      })
+    );
+    centerRug.rotation.x = -Math.PI / 2;
+    centerRug.position.set(-4, 0.015, 6);
+    centerRug.receiveShadow = true;
+    scene.add(centerRug);
+
+    const rugBorder = new THREE.Mesh(
+      new THREE.RingGeometry(8.8, 9.05, 4),
+      new THREE.MeshBasicMaterial({ color: '#EC1E79', side: THREE.DoubleSide })
+    );
+    rugBorder.rotation.x = -Math.PI / 2;
+    rugBorder.rotation.z = Math.PI / 4;
+    rugBorder.position.set(-4, 0.02, 6);
+    scene.add(rugBorder);
+
+    // Corner Standing RGB Floor Lamp (Like in the reference image)
+    function createStandingRGBLamp(x, z, colorHex) {
+      const lamp = new THREE.Group();
+      lamp.position.set(x, 0, z);
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.1, 7.2, 8),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      pole.position.y = 3.6;
+      lamp.add(pole);
+
+      const base = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.7, 0.7, 0.16, 12),
+        new THREE.MeshStandardMaterial({ color: '#0f172a' })
+      );
+      base.position.y = 0.08;
+      lamp.add(base);
+      scene.add(lamp);
+      staticColliders.push({ x, z, radius: 0.75 });
+    }
+    createStandingRGBLamp(23.5, -23.5, '#f97316');
+    createStandingRGBLamp(-23.5, 23.5, '#29ABE2');
+
+    // Center Spawn Ring
+    const centerPad = new THREE.Mesh(
+      new THREE.RingGeometry(2.5, 3.0, 48),
+      new THREE.MeshBasicMaterial({ color: '#29ABE2', side: THREE.DoubleSide })
+    );
+    centerPad.rotation.x = -Math.PI / 2;
+    centerPad.position.y = 0.025;
+    scene.add(centerPad);
+
+    // --------------------------------------------------------------------------
+    // 5. INTERACTIVE ZONES (Glowing Neon Floor Markers + 3D Signs)
+    // --------------------------------------------------------------------------
+    const zoneRings = [];
+
+    ZONES.forEach(zone => {
+      const group = new THREE.Group();
+      group.position.set(zone.x, 0, zone.z);
+
+      const pad = new THREE.Mesh(
+        new THREE.CircleGeometry(zone.radius - 0.3, 40),
+        new THREE.MeshBasicMaterial({
+          color: zone.color,
+          transparent: true,
+          opacity: 0.2
+        })
+      );
+      pad.rotation.x = -Math.PI / 2;
+      pad.position.y = 0.03;
+      group.add(pad);
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(zone.radius - 0.35, zone.radius, 48),
+        new THREE.MeshBasicMaterial({
+          color: zone.color,
+          side: THREE.DoubleSide
+        })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.04;
+      group.add(ring);
+      zoneRings.push({ mesh: ring, phase: Math.random() * Math.PI * 2 });
+
+      // 3D Neon Billboard Sign
+      const signOffsetZ = zone.z < 0 ? -3.8 : 3.8;
+      const signBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(4.4, 2.2, 0.26),
+        new THREE.MeshStandardMaterial({
+          map: createSignTexture(zone.label, zone.subtitle, zone.color),
+          roughness: 0.35
+        })
+      );
+      signBoard.position.set(0, 1.9, signOffsetZ);
+      if (zone.z > 0) signBoard.rotation.y = Math.PI;
+      signBoard.castShadow = true;
+      group.add(signBoard);
+
+      [-1.5, 1.5].forEach(px => {
+        const post = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.1, 0.12, 1.9, 10),
+          new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.6 })
+        );
+        post.position.set(px, 0.95, signOffsetZ);
+        group.add(post);
+      });
+
+      scene.add(group);
+    });
+
+    // --------------------------------------------------------------------------
+    // 6. JUMP RAMPS & DYNAMIC RGB PHYSICS OBJECTS
+    // --------------------------------------------------------------------------
+    const ramps = [];
+    function createJumpRamp(x, z, rotY, width = 3.6, length = 5.0, height = 1.4, colorHex = '#29ABE2') {
+      const rampGroup = new THREE.Group();
+      rampGroup.position.set(x, 0, z);
+      rampGroup.rotation.y = rotY;
+
+      const shape = new THREE.Shape();
+      shape.moveTo(-length / 2, 0);
+      shape.lineTo(length / 2, 0);
+      shape.lineTo(length / 2, height);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, { steps: 1, depth: width, bevelEnabled: false });
+      geo.translate(0, 0, -width / 2);
+      geo.rotateY(-Math.PI / 2);
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: '#1e293b',
+        roughness: 0.45
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      rampGroup.add(mesh);
+
+      const stripe = new THREE.Mesh(
+        new THREE.PlaneGeometry(width * 0.72, length * 0.88),
+        new THREE.MeshBasicMaterial({ color: colorHex, side: THREE.DoubleSide })
+      );
+      const slopeAngle = Math.atan2(height, length);
+      stripe.rotation.x = -Math.PI / 2 - slopeAngle;
+      stripe.position.set(0, height / 2 + 0.03, 0);
+      rampGroup.add(stripe);
+
+      scene.add(rampGroup);
+      ramps.push({ x, z, rotY, width, length, height });
+    }
+
+    createJumpRamp(-4.5, 9.5, Math.PI * 0.25, 3.6, 5.0, 1.4, '#29ABE2');
+    createJumpRamp(4.5, 2.5, -Math.PI * 0.35, 3.4, 4.6, 1.25, '#EC1E79');
+
+    const dynamicObjects = [];
+
+    function spawnDynamicObjects() {
+      dynamicObjects.forEach(obj => scene.remove(obj.mesh));
+      dynamicObjects.length = 0;
+
+      // A) Neon RGB Cubes Stack
+      const crateColors = ['#29ABE2', '#EC1E79', '#facc15', '#a855f7'];
+      const crateStart = { x: -7.5, z: 4.5 };
+      const stackLayout = [
+        [0, 0.45, 0], [0.95, 0.45, 0], [1.9, 0.45, 0],
+        [0.48, 1.35, 0], [1.43, 1.35, 0],
+        [0.95, 2.25, 0]
+      ];
+
+      stackLayout.forEach(([ox, oy, oz], idx) => {
+        const size = 0.86;
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(size, size, size),
+          new THREE.MeshStandardMaterial({
+            color: crateColors[idx % crateColors.length],
+            emissive: crateColors[idx % crateColors.length],
+            emissiveIntensity: 0.28,
+            roughness: 0.35
+          })
+        );
+        mesh.position.set(crateStart.x + ox, oy, crateStart.z + oz);
+        mesh.castShadow = true;
+        scene.add(mesh);
+
+        dynamicObjects.push({
+          type: 'box',
+          mesh,
+          x: mesh.position.x,
+          y: mesh.position.y,
+          z: mesh.position.z,
+          vx: 0, vy: 0, vz: 0,
+          radius: 0.52,
+          halfHeight: size / 2,
+          mass: 1.0
+        });
+      });
+
+      // B) Glowing Mini Bowling Pins in Playground
+      const pinOrigin = { x: -15.5, z: 6.5 };
+      const rows = 4;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c <= r; c++) {
+          const px = pinOrigin.x + (c - r / 2) * 0.85;
+          const pz = pinOrigin.z - r * 0.78;
+
+          const pinGroup = new THREE.Group();
+          const body = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.16, 0.24, 0.95, 10),
+            new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.25 })
+          );
+          body.position.y = 0.475;
+          body.castShadow = true;
+          pinGroup.add(body);
+
+          const stripe = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.17, 0.17, 0.15, 10),
+            new THREE.MeshBasicMaterial({ color: '#EC1E79' })
+          );
+          stripe.position.y = 0.72;
+          pinGroup.add(stripe);
+
+          pinGroup.position.set(px, 0, pz);
+          scene.add(pinGroup);
+
+          dynamicObjects.push({
+            type: 'pin',
+            mesh: pinGroup,
+            x: px,
+            y: 0,
+            z: pz,
+            vx: 0, vy: 0, vz: 0,
+            tiltX: 0,
+            radius: 0.28,
+            halfHeight: 0,
+            mass: 0.55
+          });
+        }
+      }
+    }
+
+    spawnDynamicObjects();
+    window.resetDynamicObjects = function () {
+      spawnDynamicObjects();
+      sound.playZoneChime();
+    };
+
+    // --------------------------------------------------------------------------
+    // 7. 3D LOW-POLY SPORTY BUGGY CAR CONSTRUCTION (WITH NEON UNDERGLOW)
+    // --------------------------------------------------------------------------
+    const carGroup = new THREE.Group();
+    scene.add(carGroup);
+
+    const carVisual = new THREE.Group();
+    carGroup.add(carVisual);
+
+    const chassisMat = new THREE.MeshStandardMaterial({
+      color: '#f9572a',
+      roughness: 0.3,
+      metalness: 0.15
+    });
+    const darkTrimMat = new THREE.MeshStandardMaterial({
+      color: '#18181b',
+      roughness: 0.65
+    });
+    const cabinGlassMat = new THREE.MeshStandardMaterial({
+      color: '#29ABE2',
+      emissive: '#29ABE2',
+      emissiveIntensity: 0.25,
+      roughness: 0.15
+    });
+
+    const bodyBase = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.48, 2.65), chassisMat);
+    bodyBase.position.y = 0.52;
+    bodyBase.castShadow = true;
+    carVisual.add(bodyBase);
+
+    // Neon Underglow Plate beneath Buggy
+    const carUnderglow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.4, 2.3),
+      new THREE.MeshBasicMaterial({ color: '#29ABE2', side: THREE.DoubleSide })
+    );
+    carUnderglow.rotation.x = Math.PI / 2;
+    carUnderglow.position.y = 0.26;
+    carVisual.add(carUnderglow);
+
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.25, 0.95), chassisMat);
+    hood.position.set(0, 0.72, 0.75);
+    hood.rotation.x = 0.18;
+    hood.castShadow = true;
+    carVisual.add(hood);
+
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.52, 1.25), cabinGlassMat);
+    cabin.position.set(0, 0.96, -0.15);
+    cabin.castShadow = true;
+    carVisual.add(cabin);
+
+    const roofCap = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.12, 1.3), chassisMat);
+    roofCap.position.set(0, 1.24, -0.15);
+    carVisual.add(roofCap);
+
+    const spoilerWing = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.1, 0.35), darkTrimMat);
+    spoilerWing.position.set(0, 1.12, -1.25);
+    carVisual.add(spoilerWing);
+
+    [-0.5, 0.5].forEach(sx => {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.18), darkTrimMat);
+      strut.position.set(sx, 0.92, -1.2);
+      carVisual.add(strut);
+    });
+
+    // Bright LED Headlights
+    [-0.48, 0.48].forEach(hx => {
+      const light = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.16, 0.08),
+        new THREE.MeshBasicMaterial({ color: '#ffffff' })
+      );
+      light.position.set(hx, 0.58, 1.34);
+      carVisual.add(light);
+    });
+
+    // Neon Taillights
+    [-0.48, 0.48].forEach(tx => {
+      const tail = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32, 0.14, 0.08),
+        new THREE.MeshBasicMaterial({ color: '#EC1E79' })
+      );
+      tail.position.set(tx, 0.58, -1.34);
+      carVisual.add(tail);
+    });
+
+    // Boost Flame Particle
+    const boostFlame = new THREE.Mesh(
+      new THREE.ConeGeometry(0.22, 0.9, 8),
+      new THREE.MeshBasicMaterial({ color: '#29ABE2' })
+    );
+    boostFlame.rotation.x = -Math.PI / 2;
+    boostFlame.position.set(0, 0.45, -1.68);
+    boostFlame.visible = false;
+    carVisual.add(boostFlame);
+
+    // 4 Chunky Buggy Wheels
+    const wheels = [];
+    const frontWheelPivots = [];
+    const wheelPositions = [
+      { x: -0.88, y: 0.36, z: 0.85, front: true },
+      { x: 0.88, y: 0.36, z: 0.85, front: true },
+      { x: -0.92, y: 0.40, z: -0.85, front: false },
+      { x: 0.92, y: 0.40, z: -0.85, front: false }
+    ];
+
+    wheelPositions.forEach(wp => {
+      const pivot = new THREE.Group();
+      pivot.position.set(wp.x, wp.y, wp.z);
+
+      const radius = wp.front ? 0.36 : 0.40;
+      const tire = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius, radius, 0.32, 16),
+        darkTrimMat
+      );
+      tire.rotation.z = Math.PI / 2;
+      tire.castShadow = true;
+
+      const rim = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius * 0.55, radius * 0.55, 0.34, 12),
+        new THREE.MeshBasicMaterial({ color: '#29ABE2' })
+      );
+      rim.rotation.z = Math.PI / 2;
+      tire.add(rim);
+
+      pivot.add(tire);
+      carVisual.add(pivot);
+      wheels.push(tire);
+      if (wp.front) frontWheelPivots.push(pivot);
+    });
+
+    // --------------------------------------------------------------------------
+    // 8. CAR PHYSICS STATE, INPUT CONTROLS & TELEPORTATION
+    // --------------------------------------------------------------------------
+    const carState = {
+      x: 0,
+      y: 0,
+      z: 0,
+      vx: 0,
+      vy: 0,
+      vz: 0,
+      speed: 0,
+      heading: 0,
+      steerAngle: 0,
+      grounded: true,
+      radius: 1.15
+    };
+
+    const keys = {
+      ArrowUp: false, KeyW: false,
+      ArrowDown: false, KeyS: false,
+      ArrowLeft: false, KeyA: false,
+      ArrowRight: false, KeyD: false,
+      ShiftLeft: false, ShiftRight: false, Shift: false
+    };
+
+    function triggerJump() {
+      sound.init();
+      if (carState.grounded) {
+        carState.vy = 8.8;
+        carState.grounded = false;
+        sound.playJump();
+      }
+    }
+
+    function respawnCar(tx = 0, tz = 0, heading = 0) {
+      carState.x = tx;
+      carState.y = 1.2;
+      carState.z = tz;
+      carState.vx = 0;
+      carState.vy = 0;
+      carState.vz = 0;
+      carState.speed = 0;
+      carState.heading = heading;
+      carState.grounded = false;
+    }
+
+    window.teleportToZone = function (zoneId) {
+      sound.init();
+      const zone = ZONES.find(z => z.id === zoneId);
+      if (!zone) return;
+      const offsetZ = zone.z < 0 ? 3.2 : -3.2;
+      const targetHeading = zone.z < 0 ? Math.PI : 0;
+      respawnCar(zone.x, zone.z + offsetZ, targetHeading);
+      sound.playZoneChime();
+      closeModal();
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code in keys) keys[e.code] = true;
+      if (e.key === 'Shift') keys.Shift = true;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (!isModalOpen()) triggerJump();
+      }
+      if (e.code === 'KeyH') sound.playHorn();
+      if (e.code === 'KeyR') {
+        respawnCar(0, 0, 0);
+        sound.playJump();
+      }
+      if (e.code === 'Enter') {
+        if (!isModalOpen() && activeZone) openZoneModal(activeZone);
+      }
+      if (e.code === 'Escape') closeModal();
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code in keys) keys[e.code] = false;
+      if (e.key === 'Shift') keys.Shift = false;
+    });
+
+    document.querySelectorAll('.touch-btn').forEach(btn => {
+      const keyName = btn.getAttribute('data-key');
+      const press = (e) => {
+        e.preventDefault();
+        sound.init();
+        keys[keyName] = true;
+      };
+      const release = (e) => {
+        e.preventDefault();
+        keys[keyName] = false;
+      };
+      btn.addEventListener('touchstart', press, { passive: false });
+      btn.addEventListener('touchend', release, { passive: false });
+      btn.addEventListener('mousedown', press);
+      btn.addEventListener('mouseup', release);
+      btn.addEventListener('mouseleave', release);
+    });
+
+    document.getElementById('touch-jump').addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      triggerJump();
+    }, { passive: false });
+    document.getElementById('touch-jump').addEventListener('click', triggerJump);
+
+    document.getElementById('touch-horn').addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      sound.playHorn();
+    }, { passive: false });
+    document.getElementById('touch-horn').addEventListener('click', () => sound.playHorn());
+
+    // --------------------------------------------------------------------------
+    // 9. CAMERA ORBIT DRAG (Mouse Drag on Canvas)
+    // --------------------------------------------------------------------------
+    let camYawOffset = 0;
+    let camPitchHeight = 14.5;
+    let isDraggingCam = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+
+    renderer.domElement.addEventListener('mousedown', (e) => {
+      isDraggingCam = true;
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingCam) return;
+      const dx = e.clientX - prevPointerX;
+      const dy = e.clientY - prevPointerY;
+      prevPointerX = e.clientX;
+      prevPointerY = e.clientY;
+
+      camYawOffset -= dx * 0.0065;
+      camPitchHeight = Math.max(7.5, Math.min(24, camPitchHeight + dy * 0.04));
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDraggingCam = false;
+    });
+
+    // --------------------------------------------------------------------------
+    // 10. UI MODALS, MENU, RADAR & CONTEXTUAL ZONE INTERACTION
+    // --------------------------------------------------------------------------
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const zonePrompt = document.getElementById('zone-prompt');
+    const zonePromptIcon = document.getElementById('zone-prompt-icon');
+    const zonePromptLabel = document.getElementById('zone-prompt-label');
+
+    let activeZone = null;
+    let lastNotifiedZoneId = null;
+
+    function isModalOpen() {
+      return !modalBackdrop.classList.contains('hidden');
+    }
+
+    function openZoneModal(zone) {
+      sound.playZoneChime();
+      modalBadge.textContent = zone.badge;
+      modalBadge.style.backgroundColor = zone.color;
+      modalTitle.textContent = zone.title;
+      modalBody.innerHTML = zone.content;
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+    }
+
+    function openMenuModal() {
+      sound.init();
+      modalBadge.textContent = 'GAMING ROOM NAVIGATION';
+      modalBadge.style.backgroundColor = '#EC1E79';
+      modalTitle.textContent = 'Menu Cepat zeein.3D';
+      modalBody.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">Teleport Langsung ke Area Kamar</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${ZONES.map(z => `
+                <button onclick="teleportToZone('${z.id}')" class="p-3.5 rounded-2xl bg-[#191d36] hover:bg-[#22284a] border border-slate-700 hover:border-cyan-400 text-left transition-all cursor-pointer flex items-center gap-3">
+                  <span class="text-2xl">${z.icon}</span>
+                  <div>
+                    <div class="font-display font-bold text-sm text-white">${z.label}</div>
+                    <div class="text-[11px] text-slate-400">${z.subtitle}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#0d0f1a] border border-slate-800 space-y-2">
+            <div class="font-display font-bold text-sm text-white">Kontak Langsung Desain 3D</div>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <a href="https://wa.me/6288226439743" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold text-xs text-center hover:bg-emerald-500/30">
+                📱 WhatsApp (0882-2643-9743)
+              </a>
+              <a href="https://zeein.net/how-to-contact-us/#inquiry" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-bold text-xs text-center hover:bg-cyan-500/30">
+                📝 Form Inquiry zeein.net
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button onclick="respawnCar(0,0,0); closeModal();" class="pill-btn flex-1 py-3 px-4 rounded-full font-bold text-xs sm:text-sm cursor-pointer">
+              📍 Reset Posisi Mobil
+            </button>
+            <button onclick="resetDynamicObjects(); closeModal();" class="accent-btn flex-1 py-3 px-4 rounded-full font-bold text-xs sm:text-sm cursor-pointer">
+              🎳 Susun Ulang Balok &amp; Pin
+            </button>
+          </div>
+        </div>
+      `;
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+    }
+
+    window.closeModal = function () {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+    };
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.getElementById('btn-menu').addEventListener('click', openMenuModal);
+    document.getElementById('btn-respawn').addEventListener('click', () => {
+      sound.init();
+      respawnCar(0, 0, 0);
+      sound.playJump();
+    });
+
+    document.getElementById('btn-interact').addEventListener('click', () => {
+      if (activeZone) openZoneModal(activeZone);
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      sound.init();
+      const isOn = sound.toggle();
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !isOn);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', isOn);
+    });
+
+    document.getElementById('start-btn').addEventListener('click', () => {
+      sound.init();
+      sound.playHorn();
+      const overlay = document.getElementById('intro-overlay');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => overlay.remove(), 550);
+    });
+
+    // Mini Radar Rendering (Dark Neon Theme)
+    const radarCanvas = document.getElementById('radar-canvas');
+    const radarCtx = radarCanvas.getContext('2d');
+
+    function drawRadar() {
+      const w = radarCanvas.width;
+      const h = radarCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const scale = 1.25;
+
+      radarCtx.clearRect(0, 0, w, h);
+
+      radarCtx.strokeStyle = 'rgba(41, 171, 226, 0.2)';
+      radarCtx.lineWidth = 1;
+      radarCtx.beginPath();
+      radarCtx.moveTo(cx, 6); radarCtx.lineTo(cx, h - 6);
+      radarCtx.moveTo(6, cy); radarCtx.lineTo(w - 6, cy);
+      radarCtx.stroke();
+
+      ZONES.forEach(z => {
+        radarCtx.fillStyle = z.color;
+        radarCtx.beginPath();
+        radarCtx.arc(cx + z.x * scale, cy + z.z * scale, 4.2, 0, Math.PI * 2);
+        radarCtx.fill();
+      });
+
+      const px = cx + carState.x * scale;
+      const pz = cy + carState.z * scale;
+      radarCtx.save();
+      radarCtx.translate(px, pz);
+      radarCtx.rotate(-carState.heading);
+      radarCtx.fillStyle = '#ffffff';
+      radarCtx.beginPath();
+      radarCtx.moveTo(0, 5);
+      radarCtx.lineTo(-3.5, -4);
+      radarCtx.lineTo(3.5, -4);
+      radarCtx.closePath();
+      radarCtx.fill();
+      radarCtx.restore();
+    }
+
+    // --------------------------------------------------------------------------
+    // 11. MAIN PHYSICS & ANIMATION LOOP
+    // --------------------------------------------------------------------------
+    const clock = new THREE.Clock();
+
+    function getGroundHeightAt(x, z) {
+      let maxH = 0;
+      for (let i = 0; i < ramps.length; i++) {
+        const r = ramps[i];
+        const dx = x - r.x;
+        const dz = z - r.z;
+        const cos = Math.cos(-r.rotY);
+        const sin = Math.sin(-r.rotY);
+        const lx = dx * cos - dz * sin;
+        const lz = dx * sin + dz * cos;
+
+        if (Math.abs(lx) <= r.width * 0.52 && Math.abs(lz) <= r.length * 0.52) {
+          const progress = (lz + r.length / 2) / r.length;
+          const h = Math.max(0, Math.min(r.height, progress * r.height));
+          if (h > maxH) maxH = h;
+        }
+      }
+      return maxH;
+    }
+
+    function updatePhysics(dt) {
+      dt = Math.min(dt, 0.05);
+
+      const forwardInput = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+      const steerInput = (keys.KeyA || keys.ArrowLeft ? 1 : 0) - (keys.KeyD || keys.ArrowRight ? 1 : 0);
+      const isBoosting = (keys.ShiftLeft || keys.ShiftRight || keys.Shift) && forwardInput > 0;
+
+      const maxSteer = 0.55;
+      const targetSteer = steerInput * maxSteer;
+      carState.steerAngle += (targetSteer - carState.steerAngle) * Math.min(1, dt * 12);
+
+      frontWheelPivots.forEach(p => {
+        p.rotation.y = carState.steerAngle * 0.85;
+      });
+
+      const accel = isBoosting ? 36 : 23;
+      const maxSpeed = isBoosting ? 24 : 15.5;
+
+      if (forwardInput !== 0) {
+        carState.speed += forwardInput * accel * dt;
+      } else {
+        carState.speed *= Math.pow(0.08, dt);
+        if (Math.abs(carState.speed) < 0.05) carState.speed = 0;
+      }
+
+      carState.speed = Math.max(-maxSpeed * 0.55, Math.min(maxSpeed, carState.speed));
+
+      if (Math.abs(carState.speed) > 0.15) {
+        const dirSign = carState.speed >= 0 ? 1 : -1;
+        const speedFactor = Math.min(1, Math.abs(carState.speed) / 6);
+        carState.heading += carState.steerAngle * 2.65 * speedFactor * dirSign * dt;
+      }
+
+      carState.vx = Math.sin(carState.heading) * carState.speed;
+      carState.vz = Math.cos(carState.heading) * carState.speed;
+
+      carState.x += carState.vx * dt;
+      carState.z += carState.vz * dt;
+
+      // Room Wall Boundaries (-24.2 to +24.2)
+      const bound = 24.2;
+      if (carState.x < -bound) { carState.x = -bound; carState.speed *= -0.4; }
+      if (carState.x > bound)  { carState.x = bound;  carState.speed *= -0.4; }
+      if (carState.z < -bound) { carState.z = -bound; carState.speed *= -0.4; }
+      if (carState.z > bound)  { carState.z = bound;  carState.speed *= -0.4; }
+
+      // Furniture & Props Collisions
+      for (let i = 0; i < staticColliders.length; i++) {
+        const obs = staticColliders[i];
+        const dx = carState.x - obs.x;
+        const dz = carState.z - obs.z;
+        const dist = Math.hypot(dx, dz);
+        const minDist = carState.radius + obs.radius;
+        if (dist < minDist && dist > 0.001) {
+          const nx = dx / dist;
+          const nz = dz / dist;
+          const overlap = minDist - dist;
+          carState.x += nx * overlap;
+          carState.z += nz * overlap;
+          if (Math.abs(carState.speed) > 2) {
+            sound.playBump(Math.abs(carState.speed) / 18);
+          }
+          carState.speed *= 0.55;
+        }
+      }
+
+      // Vertical Gravity & Ramp Elevation
+      const floorH = getGroundHeightAt(carState.x, carState.z);
+      carState.vy -= 24 * dt;
+      carState.y += carState.vy * dt;
+
+      if (carState.y <= floorH) {
+        if (carState.grounded && floorH - carState.y < -0.25 && Math.abs(carState.speed) > 8) {
+          carState.vy = Math.abs(carState.speed) * 0.35;
+          carState.grounded = false;
+        } else {
+          carState.y = floorH;
+          carState.vy = 0;
+          carState.grounded = true;
+        }
+      } else {
+        carState.grounded = false;
+      }
+
+      carGroup.position.set(carState.x, carState.y, carState.z);
+      carGroup.rotation.y = carState.heading;
+
+      const targetRoll = -carState.steerAngle * (carState.speed / 16) * 0.22;
+      const targetPitch = -(forwardInput * 0.045) + (carState.grounded ? 0 : -carState.vy * 0.025);
+      carVisual.rotation.z += (targetRoll - carVisual.rotation.z) * Math.min(1, dt * 10);
+      carVisual.rotation.x += (targetPitch - carVisual.rotation.x) * Math.min(1, dt * 10);
+
+      wheels.forEach(w => {
+        w.rotation.x += carState.speed * dt * 2.4;
+      });
+
+      boostFlame.visible = isBoosting;
+      if (isBoosting) {
+        boostFlame.scale.setScalar(0.85 + Math.random() * 0.45);
+      }
+
+      sound.updateEngine(Math.abs(carState.speed) / 16, isBoosting);
+
+      // Dynamic Objects Physics (Pushable Neon Cubes & Bowling Pins)
+      for (let i = 0; i < dynamicObjects.length; i++) {
+        const obj = dynamicObjects[i];
+
+        const dx = obj.x - carState.x;
+        const dz = obj.z - carState.z;
+        const dist = Math.hypot(dx, dz);
+        const minDist = carState.radius + obj.radius;
+
+        if (dist < minDist && dist > 0.001 && Math.abs(carState.y - obj.y) < 1.5) {
+          const nx = dx / dist;
+          const nz = dz / dist;
+          const overlap = minDist - dist;
+          obj.x += nx * overlap;
+          obj.z += nz * overlap;
+
+          const impactForce = Math.max(4, Math.abs(carState.speed) * 1.35) / obj.mass;
+          obj.vx += nx * impactForce;
+          obj.vz += nz * impactForce;
+          obj.vy += 2.5 / obj.mass;
+
+          sound.playBump(Math.min(1, impactForce / 14));
+        }
+
+        obj.vy -= 20 * dt;
+        obj.x += obj.vx * dt;
+        obj.y += obj.vy * dt;
+        obj.z += obj.vz * dt;
+
+        if (obj.y <= obj.halfHeight) {
+          obj.y = obj.halfHeight;
+          if (obj.vy < -1.5) {
+            obj.vy *= -0.35;
+          } else {
+            obj.vy = 0;
+          }
+          obj.vx *= Math.pow(0.06, dt);
+          obj.vz *= Math.pow(0.06, dt);
+        }
+
+        for (let j = i + 1; j < dynamicObjects.length; j++) {
+          const other = dynamicObjects[j];
+          const odx = other.x - obj.x;
+          const odz = other.z - obj.z;
+          const odist = Math.hypot(odx, odz);
+          const omin = obj.radius + other.radius;
+          if (odist < omin && odist > 0.001 && Math.abs(obj.y - other.y) < 0.85) {
+            const onx = odx / odist;
+            const onz = odz / odist;
+            const push = (omin - odist) * 0.5;
+            obj.x -= onx * push;
+            obj.z -= onz * push;
+            other.x += onx * push;
+            other.z += onz * push;
+
+            other.vx += obj.vx * 0.35;
+            other.vz += obj.vz * 0.35;
+          }
+        }
+
+        obj.mesh.position.set(obj.x, obj.y, obj.z);
+
+        const horizSpeed = Math.hypot(obj.vx, obj.vz);
+        if (obj.type === 'box') {
+          obj.mesh.rotation.x += obj.vz * dt * 1.4;
+          obj.mesh.rotation.z -= obj.vx * dt * 1.4;
+        } else if (obj.type === 'pin' && horizSpeed > 0.4) {
+          obj.tiltX = Math.min(Math.PI / 2, obj.tiltX + horizSpeed * dt * 1.8);
+          obj.mesh.rotation.x = obj.tiltX;
+          obj.mesh.rotation.y = Math.atan2(obj.vx, obj.vz);
+        }
+      }
+
+      // Check Interactive Zones Proximity
+      let foundZone = null;
+      for (let i = 0; i < ZONES.length; i++) {
+        const z = ZONES[i];
+        const dist = Math.hypot(carState.x - z.x, carState.z - z.z);
+        if (dist <= z.radius) {
+          foundZone = z;
+          break;
+        }
+      }
+
+      if (foundZone) {
+        activeZone = foundZone;
+        zonePromptIcon.textContent = foundZone.icon;
+        zonePromptLabel.textContent = `Buka ${foundZone.label} — ${foundZone.subtitle}`;
+        zonePrompt.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+        if (lastNotifiedZoneId !== foundZone.id) {
+          lastNotifiedZoneId = foundZone.id;
+          sound.playZoneChime();
+        }
+      } else {
+        activeZone = null;
+        lastNotifiedZoneId = null;
+        zonePrompt.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      updatePhysics(dt);
+
+      zoneRings.forEach(zr => {
+        const s = 1 + Math.sin(elapsed * 3.2 + zr.phase) * 0.035;
+        zr.mesh.scale.set(s, s, 1);
+      });
+
+      const camDistance = 17.5;
+      const angle = 0.42 + camYawOffset;
+      const desiredCamX = carState.x + Math.sin(angle) * camDistance;
+      const desiredCamZ = carState.z + Math.cos(angle) * camDistance;
+      const desiredCamY = carState.y + camPitchHeight;
+
+      camera.position.x += (desiredCamX - camera.position.x) * 0.08;
+      camera.position.y += (desiredCamY - camera.position.y) * 0.08;
+      camera.position.z += (desiredCamZ - camera.position.z) * 0.08;
+      camera.lookAt(carState.x, carState.y + 0.8, carState.z);
+
+      drawRadar();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.onload = function () {
+      animate();
+    };
+  </script>
+</body>
+</html>

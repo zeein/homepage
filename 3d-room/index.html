@@ -88,21 +88,22 @@
 
     /* Custom Pulsing Hotspot Pin */
     .custom-hotspot {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: rgba(41, 171, 226, 0.92);
+      background: rgba(41, 171, 226, 0.94);
       border: 2px solid #ffffff;
-      box-shadow: 0 0 14px #29abe2, 0 0 24px rgba(236, 30, 121, 0.6);
+      box-shadow: 0 0 14px #29abe2, 0 0 24px rgba(236, 30, 121, 0.65);
       cursor: pointer;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #ffffff;
-      transition: transform 0.2s ease;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+      z-index: 15;
     }
     .custom-hotspot::after {
       content: '';
@@ -114,42 +115,58 @@
       border-radius: 50%;
       border: 2px solid #29abe2;
       animation: pulseRing 1.8s infinite ease-out;
+      pointer-events: none;
     }
-    .custom-hotspot:hover {
-      transform: scale(1.22);
+    .custom-hotspot:hover,
+    .custom-hotspot.is-open {
       background: #ec1e79;
       box-shadow: 0 0 18px #ec1e79;
+      z-index: 40;
     }
     @keyframes pulseRing {
       0% { transform: scale(0.85); opacity: 0.9; }
       100% { transform: scale(1.75); opacity: 0; }
     }
 
-    /* Hover Tooltip Card */
+    /* Hover & Click Tooltip Card (with hover bridge so cursor never loses focus) */
     .hotspot-card {
       position: absolute;
-      bottom: 40px;
+      bottom: 36px;
       left: 50%;
       transform: translateX(-50%) translateY(6px);
-      width: 245px;
-      background: rgba(14, 17, 26, 0.95);
+      width: 255px;
+      background: rgba(14, 17, 26, 0.96);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(41, 171, 226, 0.45);
+      border: 1px solid rgba(41, 171, 226, 0.5);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       color: #ffffff;
       pointer-events: none;
       opacity: 0;
-      transition: all 0.22s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
       text-align: left;
-      z-index: 30;
+      z-index: 50;
+    }
+    /* Invisible hover bridge between pin and card */
+    .hotspot-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      height: 14px;
+      background: transparent;
     }
     .custom-hotspot:hover .hotspot-card,
-    .custom-hotspot.active .hotspot-card {
+    .custom-hotspot.is-open .hotspot-card {
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translateX(-50%) translateY(0);
     }
+
     .hotspot-tag {
       display: inline-block;
       font-size: 0.65rem;
@@ -163,21 +180,33 @@
       margin-bottom: 6px;
     }
     .hotspot-card h3 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       color: #ffffff;
     }
     .hotspot-card p {
       font-size: 0.76rem;
-      line-height: 1.4;
-      color: #b8c1d1;
-      margin-bottom: 8px;
+      line-height: 1.42;
+      color: #c2cad8;
+      margin-bottom: 10px;
     }
-    .hotspot-cta {
-      font-size: 0.74rem;
+    .hotspot-cta-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
       font-weight: 600;
-      color: #29abe2;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(90deg, #29abe2, #ec1e79);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .hotspot-cta-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     /* Coordinate Picker Toast (Shift + Click) */
@@ -185,8 +214,8 @@
       position: absolute;
       top: 20px;
       right: 24px;
-      z-index: 30;
-      background: rgba(14, 17, 26, 0.9);
+      z-index: 60;
+      background: rgba(14, 17, 26, 0.92);
       border: 1px solid #ec1e79;
       color: #fff;
       padding: 10px 14px;
@@ -210,14 +239,7 @@
 
   <div id="coord-toast"></div>
 
-  <div class="quick-nav">
-    <button class="nav-btn" onclick="focusSpot(16, 0)">1. Design Packages</button>
-    <button class="nav-btn" onclick="focusSpot(14, -75)">2. About Us</button>
-    <button class="nav-btn" onclick="focusSpot(3, 24)">3. Gear & Affiliate</button>
-    <button class="nav-btn" onclick="focusSpot(-24, -52)">4. Playground</button>
-    <button class="nav-btn" onclick="focusSpot(-18, 0)">5. Contact Us</button>
-    <button class="nav-btn" onclick="focusSpot(-2, 95)">6. Digital Shop</button>
-  </div>
+  <div class="quick-nav" id="quick-nav"></div>
 
   <div id="panorama"></div>
 
@@ -229,74 +251,91 @@
       {
         id: "packages",
         number: "1",
-        pitch: 16,
+        navLabel: "1. Design Packages",
+        pitch: 14,
         yaw: 0,
         tag: "3D Design Packages",
         title: "Silver to Platinum Packages",
         desc: "Custom 3D gaming room concepts starting from Silver up to Diamond ($107) & Platinum ($157 • 12 renders + unlimited revisions).",
-        cta: "Click to view packages →",
+        cta: "View Packages →",
         url: "https://zeein.net/#packages"
       },
       {
         id: "about-us",
         number: "2",
-        pitch: 14,
-        yaw: -75,
+        navLabel: "2. About Us",
+        pitch: 12,
+        yaw: -72,
         tag: "About Us",
         title: "About zeein.3D Studio",
         desc: "Professional gaming concept interior designer since 2020. Turning your room dimensions into realistic 3D setups.",
-        cta: "Click to learn more →",
+        cta: "Learn More →",
         url: "https://zeein.net/#about"
       },
       {
         id: "affiliate-products",
         number: "3",
-        pitch: 3,
+        navLabel: "3. Gear & Affiliate",
+        pitch: 2,
         yaw: 24,
         tag: "Setup Gear",
         title: "Curated Setup & Affiliate Picks",
         desc: "Recommended RGB lights, acoustic panels, desk accessories, and peripherals featured in our 3D renders.",
-        cta: "Click to browse gear →",
+        cta: "Browse Gear →",
         url: "https://topdailyproducts.github.io/main/"
       },
       {
         id: "playground",
         number: "4",
-        pitch: -24,
-        yaw: -52,
+        navLabel: "4. Playground",
+        pitch: -22,
+        yaw: -48,
         tag: "Interactive Lab",
         title: "zeein.net/playground",
         desc: "Jump into our experimental mini-games, interactive WebGL toys, and creative coding demos.",
-        cta: "Click to enter playground →",
+        cta: "Enter Playground →",
         url: "https://zeein.net/playground"
       },
       {
         id: "contact-us",
         number: "5",
-        pitch: -18,
+        navLabel: "5. Contact Us",
+        pitch: -15,
         yaw: 0,
         tag: "Contact Us",
         title: "Start Your Room Project",
         desc: "Ready to build your dream setup? Reach out directly for inquiries, custom quotes, and project consultations.",
-        cta: "Click to contact →",
+        cta: "Contact Us →",
         url: "https://zeein.net/#contact"
       },
       {
         id: "digital-store",
         number: "6",
+        navLabel: "6. Digital Shop",
         pitch: -2,
-        yaw: 95,
+        yaw: 96,
         tag: "3D Assets & Digital Shop",
         title: "3D Models, Prompts & E-Books",
         desc: "Download 101+ Interior Design AI Prompts, 3D icon packs, and DIY guides on our official Gumroad store.",
-        cta: "Click to visit shop →",
+        cta: "Visit Shop →",
         url: "https://zeeininc.gumroad.com"
       }
     ];
 
+    let activeHotspotEl = null;
+    let closeTimer = null;
+
+    function closeAllHotspots() {
+      if (activeHotspotEl) {
+        activeHotspotEl.classList.remove('is-open');
+        activeHotspotEl = null;
+      }
+    }
+
     function createCustomHotspot(hotSpotDiv, args) {
       hotSpotDiv.classList.add('custom-hotspot');
       hotSpotDiv.textContent = args.number;
+      args.element = hotSpotDiv;
 
       const card = document.createElement('div');
       card.className = 'hotspot-card';
@@ -304,24 +343,45 @@
         <span class="hotspot-tag">${args.tag}</span>
         <h3>${args.title}</h3>
         <p>${args.desc}</p>
-        <div class="hotspot-cta">${args.cta}</div>
+        <a class="hotspot-cta-btn" href="${args.url}" target="_blank" rel="noopener">${args.cta}</a>
       `;
       hotSpotDiv.appendChild(card);
 
+      // Keep open smoothly on hover (with small grace delay so moving cursor to button never drops it)
+      hotSpotDiv.addEventListener('mouseenter', () => {
+        clearTimeout(closeTimer);
+        closeAllHotspots();
+        hotSpotDiv.classList.add('is-open');
+        activeHotspotEl = hotSpotDiv;
+      });
+
+      hotSpotDiv.addEventListener('mouseleave', () => {
+        closeTimer = setTimeout(() => {
+          hotSpotDiv.classList.remove('is-open');
+          if (activeHotspotEl === hotSpotDiv) activeHotspotEl = null;
+        }, 250);
+      });
+
+      // Toggle card open on click (great for mobile & desktop)
       hotSpotDiv.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (args.url) {
-          window.open(args.url, '_blank', 'noopener');
+        if (e.target.closest('.hotspot-cta-btn')) return;
+        const alreadyOpen = hotSpotDiv.classList.contains('is-open');
+        closeAllHotspots();
+        if (!alreadyOpen) {
+          hotSpotDiv.classList.add('is-open');
+          activeHotspotEl = hotSpotDiv;
         }
       });
     }
 
+    // Initialize Pannellum 360 Viewer
     const viewer = pannellum.viewer('panorama', {
       type: 'equirectangular',
       panorama: './gaming_room_360.jpg',
       autoLoad: true,
-      autoRotate: -1.2,
-      autoRotateInactivityDelay: 4000,
+      autoRotate: -1.0,
+      autoRotateInactivityDelay: 5000,
       compass: false,
       showZoomCtrl: false,
       showFullscreenCtrl: true,
@@ -338,18 +398,37 @@
       }))
     });
 
-    window.focusSpot = function(pitch, yaw) {
-      viewer.lookAt(pitch, yaw, 95, 800);
-    };
+    // Build bottom quick-nav buttons that also auto-open the target card
+    const quickNav = document.getElementById('quick-nav');
+    HOTSPOTS_DATA.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn';
+      btn.textContent = item.navLabel;
+      btn.addEventListener('click', () => {
+        viewer.lookAt(item.pitch, item.yaw, 95, 700);
+        setTimeout(() => {
+          closeAllHotspots();
+          if (item.element) {
+            item.element.classList.add('is-open');
+            activeHotspotEl = item.element;
+          }
+        }, 720);
+      });
+      quickNav.appendChild(btn);
+    });
 
-    const coordToast = document.getElementById('coord-toast');
+    // Close open tooltip when clicking empty panorama space
     document.getElementById('panorama').addEventListener('click', function(event) {
+      if (!event.target.closest('.custom-hotspot')) {
+        closeAllHotspots();
+      }
       if (event.shiftKey) {
         const coords = viewer.mouseEventToCoords(event);
         const pitch = coords[0].toFixed(1);
         const yaw = coords[1].toFixed(1);
         const text = `pitch: ${pitch}, yaw: ${yaw}`;
         navigator.clipboard?.writeText(text);
+        const coordToast = document.getElementById('coord-toast');
         coordToast.textContent = `Copied coordinates → ${text}`;
         coordToast.style.display = 'block';
         setTimeout(() => { coordToast.style.display = 'none'; }, 3500);

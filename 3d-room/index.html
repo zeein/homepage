@@ -86,7 +86,6 @@
       z-index: 20;
     }
   </style>
-  <!-- Import Map untuk Three.js via CDN (cocok langsung untuk GitHub Pages) -->
   <script type="importmap">
     {
       "imports": {
@@ -128,18 +127,18 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
-    // 2. Environment Lighting (agar refleksi plastik/metal & emissive LED terlihat hidup)
+    // 2. Environment Lighting
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
     dirLight.position.set(5, 10, 7);
     scene.add(dirLight);
 
-    const rimLight = new THREE.DirectionalLight(0x00e676, 0.8);
+    const rimLight = new THREE.DirectionalLight(0x00e676, 0.7);
     rimLight.position.set(-5, 3, -5);
     scene.add(rimLight);
 
@@ -154,14 +153,37 @@
     let loadedModel = null;
     let defaultCamPos = new THREE.Vector3(0, 1.5, 3);
 
-    // 4. Load Model GLB (pastikan nama file sama dengan yang di-upload ke folder GitHub)
+    // 4. Load Model GLB
     const gltfLoader = new GLTFLoader();
     gltfLoader.load(
       './razer_basilisk_v3.glb',
       (gltf) => {
         loadedModel = gltf.scene;
 
-        // Auto-center dan auto-scale model agar pas di tengah layar
+        // Fix material logo & LED yang over-emissive saat export Blender
+        loadedModel.traverse((child) => {
+          if (child.isMesh && child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((mat) => {
+              const name = (mat.name || '').toLowerCase();
+              if (name.includes('logo')) {
+                // Bagian palm rest punya material RazerBasiliskV3Logo yang menyala penuh
+                // Kembalikan warna dasar hitam matte agar logo/tekstur terlihat & tidak silau putih
+                mat.color.setHex(0x16181c);
+                mat.roughness = 0.55;
+                mat.metalness = 0.1;
+                mat.emissiveIntensity = mat.emissiveMap ? 1.2 : 0.0;
+                mat.needsUpdate = true;
+              } else if (name.includes('led')) {
+                // Jaga strip LED tetap menyala hijau elegan tanpa blow-out jadi putih
+                mat.emissiveIntensity = 1.1;
+                mat.needsUpdate = true;
+              }
+            });
+          }
+        });
+
+        // Auto-center dan auto-scale model
         const box = new THREE.Box3().setFromObject(loadedModel);
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());

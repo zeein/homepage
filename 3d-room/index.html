@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Viewer | zeein.net</title>
+  <title>3D Gaming Room Interactive Tour | zeein.3D</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
   <style>
     * {
       margin: 0;
@@ -11,254 +13,348 @@
       box-sizing: border-box;
     }
     body {
-      background: radial-gradient(circle at center, #1e2229 0%, #0d0f12 100%);
+      background: #090b10;
       color: #f0f2f5;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       overflow: hidden;
       height: 100vh;
       width: 100vw;
     }
-    #canvas-container {
+    #panorama {
       width: 100%;
       height: 100%;
-      display: block;
     }
-    .ui-overlay {
+
+    /* Top Brand Bar */
+    .brand-header {
       position: absolute;
       top: 20px;
       left: 24px;
-      pointer-events: none;
-      z-index: 10;
+      z-index: 20;
+      background: rgba(13, 16, 23, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(41, 171, 226, 0.3);
+      padding: 12px 18px;
+      border-radius: 14px;
+      pointer-events: auto;
     }
-    .ui-overlay h1 {
-      font-size: 1.25rem;
+    .brand-header h1 {
+      font-size: 1.1rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #ffffff;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #29abe2, #ec1e79);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .ui-overlay p {
-      font-size: 0.85rem;
-      color: #9ba1a6;
-      margin-top: 4px;
+    .brand-header p {
+      font-size: 0.78rem;
+      color: #a0a8b8;
+      margin-top: 3px;
     }
-    .controls-panel {
+
+    /* Bottom Quick Nav */
+    .quick-nav {
       position: absolute;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 20;
       display: flex;
-      gap: 10px;
-      background: rgba(20, 23, 28, 0.75);
-      backdrop-filter: blur(10px);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(13, 16, 23, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      z-index: 10;
+      max-width: 94vw;
     }
-    button {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e6eb;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 7px 14px;
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    button:hover {
-      background: rgba(255, 255, 255, 0.18);
+    .nav-btn:hover {
+      background: linear-gradient(90deg, rgba(41, 171, 226, 0.28), rgba(236, 30, 121, 0.28));
+      border-color: #29abe2;
       color: #ffffff;
     }
-    button.active {
-      background: #00e676;
-      color: #0b0e11;
-      font-weight: 600;
-      border-color: #00e676;
+
+    /* Custom Pulsing Hotspot Pin */
+    .custom-hotspot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(41, 171, 226, 0.92);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 14px #29abe2, 0 0 24px rgba(236, 30, 121, 0.6);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      transition: transform 0.2s ease;
     }
-    #loader {
+    .custom-hotspot::after {
+      content: '';
       position: absolute;
-      top: 50%;
+      top: -6px;
+      left: -6px;
+      right: -6px;
+      bottom: -6px;
+      border-radius: 50%;
+      border: 2px solid #29abe2;
+      animation: pulseRing 1.8s infinite ease-out;
+    }
+    .custom-hotspot:hover {
+      transform: scale(1.22);
+      background: #ec1e79;
+      box-shadow: 0 0 18px #ec1e79;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    /* Hover Tooltip Card */
+    .hotspot-card {
+      position: absolute;
+      bottom: 40px;
       left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 0.95rem;
-      color: #00e676;
-      letter-spacing: 1px;
-      z-index: 20;
+      transform: translateX(-50%) translateY(6px);
+      width: 245px;
+      background: rgba(14, 17, 26, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(41, 171, 226, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #ffffff;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      text-align: left;
+      z-index: 30;
+    }
+    .custom-hotspot:hover .hotspot-card,
+    .custom-hotspot.active .hotspot-card {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .hotspot-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #29abe2, #ec1e79);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .hotspot-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+    .hotspot-card p {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: #b8c1d1;
+      margin-bottom: 8px;
+    }
+    .hotspot-cta {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #29abe2;
+    }
+
+    /* Coordinate Picker Toast (Shift + Click) */
+    #coord-toast {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      z-index: 30;
+      background: rgba(14, 17, 26, 0.9);
+      border: 1px solid #ec1e79;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      display: none;
+    }
+
+    .pnlm-load-box {
+      background-color: rgba(13, 16, 23, 0.88) !important;
+      border-radius: 12px !important;
     }
   </style>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
 
-  <div class="ui-overlay">
-    <h1>Razer Basilisk V3 — 3D Showcase</h1>
-    <p>Drag untuk memutar • Scroll untuk zoom • Klik kanan untuk geser</p>
+  <div class="brand-header">
+    <h1>zeein.3D — Interactive Gaming Room</h1>
+    <p>Drag to look around • Hover or click pins (1–6) to explore</p>
   </div>
 
-  <div id="loader">Memuat model 3D...</div>
+  <div id="coord-toast"></div>
 
-  <div class="controls-panel">
-    <button id="btn-rotate" class="active">Auto Rotate: ON</button>
-    <button id="btn-reset">Reset Kamera</button>
-    <button id="btn-wireframe">Wireframe: OFF</button>
+  <div class="quick-nav">
+    <button class="nav-btn" onclick="focusSpot(16, 0)">1. Design Packages</button>
+    <button class="nav-btn" onclick="focusSpot(14, -75)">2. About Us</button>
+    <button class="nav-btn" onclick="focusSpot(3, 24)">3. Gear & Affiliate</button>
+    <button class="nav-btn" onclick="focusSpot(-24, -52)">4. Playground</button>
+    <button class="nav-btn" onclick="focusSpot(-18, 0)">5. Contact Us</button>
+    <button class="nav-btn" onclick="focusSpot(-2, 95)">6. Digital Shop</button>
   </div>
 
-  <div id="canvas-container"></div>
+  <div id="panorama"></div>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-    const container = document.getElementById('canvas-container');
-    const loaderEl = document.getElementById('loader');
-
-    // 1. Scene & Renderer
-    const scene = new THREE.Scene();
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    container.appendChild(renderer.domElement);
-
-    // 2. Environment Lighting
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
-    dirLight.position.set(5, 10, 7);
-    scene.add(dirLight);
-
-    const rimLight = new THREE.DirectionalLight(0x00e676, 0.7);
-    rimLight.position.set(-5, 3, -5);
-    scene.add(rimLight);
-
-    // 3. Camera & OrbitControls
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.01, 100);
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 1.8;
-
-    let loadedModel = null;
-    let defaultCamPos = new THREE.Vector3(0, 1.5, 3);
-
-    // 4. Load Model GLB
-    const gltfLoader = new GLTFLoader();
-    gltfLoader.load(
-      './razer_basilisk_v3.glb',
-      (gltf) => {
-        loadedModel = gltf.scene;
-
-        // Fix material logo & LED yang over-emissive saat export Blender
-        loadedModel.traverse((child) => {
-          if (child.isMesh && child.material) {
-            const mats = Array.isArray(child.material) ? child.material : [child.material];
-            mats.forEach((mat) => {
-              const name = (mat.name || '').toLowerCase();
-              if (name.includes('logo')) {
-                // Bagian palm rest punya material RazerBasiliskV3Logo yang menyala penuh
-                // Kembalikan warna dasar hitam matte agar logo/tekstur terlihat & tidak silau putih
-                mat.color.setHex(0x16181c);
-                mat.roughness = 0.55;
-                mat.metalness = 0.1;
-                mat.emissiveIntensity = mat.emissiveMap ? 1.2 : 0.0;
-                mat.needsUpdate = true;
-              } else if (name.includes('led')) {
-                // Jaga strip LED tetap menyala hijau elegan tanpa blow-out jadi putih
-                mat.emissiveIntensity = 1.1;
-                mat.needsUpdate = true;
-              }
-            });
-          }
-        });
-
-        // Auto-center dan auto-scale model
-        const box = new THREE.Box3().setFromObject(loadedModel);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const scale = 2.0 / maxDim;
-
-        loadedModel.scale.setScalar(scale);
-        loadedModel.position.sub(center.multiplyScalar(scale));
-
-        scene.add(loadedModel);
-
-        defaultCamPos.set(1.8, 1.3, 2.2);
-        camera.position.copy(defaultCamPos);
-        controls.target.set(0, 0, 0);
-        controls.update();
-
-        loaderEl.style.display = 'none';
+  <script>
+    // =========================================================================
+    // HOTSPOT CONFIGURATION (1 to 6 matching your room markers)
+    // =========================================================================
+    const HOTSPOTS_DATA = [
+      {
+        id: "packages",
+        number: "1",
+        pitch: 16,
+        yaw: 0,
+        tag: "3D Design Packages",
+        title: "Silver to Platinum Packages",
+        desc: "Custom 3D gaming room concepts starting from Silver up to Diamond ($107) & Platinum ($157 • 12 renders + unlimited revisions).",
+        cta: "Click to view packages →",
+        url: "https://zeein.net/#packages"
       },
-      (xhr) => {
-        if (xhr.total > 0) {
-          const percent = Math.round((xhr.loaded / xhr.total) * 100);
-          loaderEl.textContent = `Memuat model 3D... ${percent}%`;
-        }
+      {
+        id: "about-us",
+        number: "2",
+        pitch: 14,
+        yaw: -75,
+        tag: "About Us",
+        title: "About zeein.3D Studio",
+        desc: "Professional gaming concept interior designer since 2020. Turning your room dimensions into realistic 3D setups.",
+        cta: "Click to learn more →",
+        url: "https://zeein.net/#about"
       },
-      (error) => {
-        console.error('Error loading GLB:', error);
-        loaderEl.textContent = 'Gagal memuat file .glb. Pastikan nama file & path sudah sesuai.';
-        loaderEl.style.color = '#ff5252';
+      {
+        id: "affiliate-products",
+        number: "3",
+        pitch: 3,
+        yaw: 24,
+        tag: "Setup Gear",
+        title: "Curated Setup & Affiliate Picks",
+        desc: "Recommended RGB lights, acoustic panels, desk accessories, and peripherals featured in our 3D renders.",
+        cta: "Click to browse gear →",
+        url: "https://topdailyproducts.github.io/main/"
+      },
+      {
+        id: "playground",
+        number: "4",
+        pitch: -24,
+        yaw: -52,
+        tag: "Interactive Lab",
+        title: "zeein.net/playground",
+        desc: "Jump into our experimental mini-games, interactive WebGL toys, and creative coding demos.",
+        cta: "Click to enter playground →",
+        url: "https://zeein.net/playground"
+      },
+      {
+        id: "contact-us",
+        number: "5",
+        pitch: -18,
+        yaw: 0,
+        tag: "Contact Us",
+        title: "Start Your Room Project",
+        desc: "Ready to build your dream setup? Reach out directly for inquiries, custom quotes, and project consultations.",
+        cta: "Click to contact →",
+        url: "https://zeein.net/#contact"
+      },
+      {
+        id: "digital-store",
+        number: "6",
+        pitch: -2,
+        yaw: 95,
+        tag: "3D Assets & Digital Shop",
+        title: "3D Models, Prompts & E-Books",
+        desc: "Download 101+ Interior Design AI Prompts, 3D icon packs, and DIY guides on our official Gumroad store.",
+        cta: "Click to visit shop →",
+        url: "https://zeeininc.gumroad.com"
       }
-    );
+    ];
 
-    // 5. UI Controls
-    const btnRotate = document.getElementById('btn-rotate');
-    const btnReset = document.getElementById('btn-reset');
-    const btnWireframe = document.getElementById('btn-wireframe');
-    let isWireframe = false;
+    function createCustomHotspot(hotSpotDiv, args) {
+      hotSpotDiv.classList.add('custom-hotspot');
+      hotSpotDiv.textContent = args.number;
 
-    btnRotate.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
-      btnRotate.textContent = `Auto Rotate: ${controls.autoRotate ? 'ON' : 'OFF'}`;
-      btnRotate.classList.toggle('active', controls.autoRotate);
-    });
+      const card = document.createElement('div');
+      card.className = 'hotspot-card';
+      card.innerHTML = `
+        <span class="hotspot-tag">${args.tag}</span>
+        <h3>${args.title}</h3>
+        <p>${args.desc}</p>
+        <div class="hotspot-cta">${args.cta}</div>
+      `;
+      hotSpotDiv.appendChild(card);
 
-    btnReset.addEventListener('click', () => {
-      camera.position.copy(defaultCamPos);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    });
-
-    btnWireframe.addEventListener('click', () => {
-      if (!loadedModel) return;
-      isWireframe = !isWireframe;
-      loadedModel.traverse((child) => {
-        if (child.isMesh && child.material) {
-          const mats = Array.isArray(child.material) ? child.material : [child.material];
-          mats.forEach((m) => (m.wireframe = isWireframe));
+      hotSpotDiv.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (args.url) {
+          window.open(args.url, '_blank', 'noopener');
         }
       });
-      btnWireframe.textContent = `Wireframe: ${isWireframe ? 'ON' : 'OFF'}`;
-      btnWireframe.classList.toggle('active', isWireframe);
-    });
-
-    // 6. Responsive Resize & Render Loop
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
     }
-    animate();
+
+    const viewer = pannellum.viewer('panorama', {
+      type: 'equirectangular',
+      panorama: './gaming_room_360.jpg',
+      autoLoad: true,
+      autoRotate: -1.2,
+      autoRotateInactivityDelay: 4000,
+      compass: false,
+      showZoomCtrl: false,
+      showFullscreenCtrl: true,
+      hfov: 100,
+      minHfov: 55,
+      maxHfov: 120,
+      pitch: 2,
+      yaw: 0,
+      hotSpots: HOTSPOTS_DATA.map(item => ({
+        pitch: item.pitch,
+        yaw: item.yaw,
+        createTooltipFunc: createCustomHotspot,
+        createTooltipArgs: item
+      }))
+    });
+
+    window.focusSpot = function(pitch, yaw) {
+      viewer.lookAt(pitch, yaw, 95, 800);
+    };
+
+    const coordToast = document.getElementById('coord-toast');
+    document.getElementById('panorama').addEventListener('click', function(event) {
+      if (event.shiftKey) {
+        const coords = viewer.mouseEventToCoords(event);
+        const pitch = coords[0].toFixed(1);
+        const yaw = coords[1].toFixed(1);
+        const text = `pitch: ${pitch}, yaw: ${yaw}`;
+        navigator.clipboard?.writeText(text);
+        coordToast.textContent = `Copied coordinates → ${text}`;
+        coordToast.style.display = 'block';
+        setTimeout(() => { coordToast.style.display = 'none'; }, 3500);
+      }
+    });
   </script>
 </body>
 </html>
